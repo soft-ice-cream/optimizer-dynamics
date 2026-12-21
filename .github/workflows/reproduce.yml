@@ -22,3 +22,11 @@ jobs:
       - run: python -B resoss_drift/confirm_theory.py
       - run: python -B audit.py
       - run: python -B analyze.py
+      - name: Check schedule results and append the table
+        run: |
+          python -B schedule_report.py
+          python -B check_tables.py
+          echo '### Recalculated 21-run screen' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          cat recalculated.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"

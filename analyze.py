@@ -38,7 +38,7 @@ def tone(x,k=None):
     # Conditional phase reference, never a calibrated test of the optimization law.
     return k, fraction(k), obs/max(abs(c).sum(),1e-30), (shifts>=obs-1e-10*max(1,obs)).mean()
 
-def load(path):
+def load(path,expected=12):
     data = {}
     for line in Path(path).read_text().splitlines():
         if not line.strip() or line.startswith('#'):
@@ -52,7 +52,7 @@ def load(path):
         if len(a)!=675 or len(vals)!=3 or not (np.isfinite(a).all() and np.isfinite(vals).all()):
             raise ValueError(f'Incomplete or nonfinite arm {k}')
         data[k] = a,vals
-    assert len(data)==12
+    assert len(data)==expected
     return data
 
 def run(data):
