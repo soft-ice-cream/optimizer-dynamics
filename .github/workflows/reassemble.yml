@@ -1,0 +1,22 @@
+name: Reassemble and verify archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main' && github.repository == 'soft-ice-cream/optimizer-dynamics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - run: python -B chat-archive-20261221/reassemble.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+
