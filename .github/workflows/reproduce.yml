@@ -30,3 +30,5 @@ jobs:
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           cat recalculated.csv >> "$GITHUB_STEP_SUMMARY"
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - run: python -B pulse_report.py
+      - run: python -B compare_devices.py

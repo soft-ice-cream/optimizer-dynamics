@@ -1,0 +1,5 @@
+# First-update intervention
+
+Follow up the warmup gap using new training seeds 4101, 4102 and 4103. Pair weights, batches and augmentations. Same ViT, beta1 0.9, data and 675-step budget. Bit 0 of each arm sets the very first learning rate to peak. Bit 1 sets steps 2 through 32 to peak. All unmodified steps use the 225-step linear warmup arm including the common cosine schedule. Thus all rates from step 33 onwards match exactly.
+
+At steps 0, 1, 32, 225 and 675 record unsmoothed CE, accuracy and RMS distance of class-centered logits from the ordinary ramp arm on the same 5,000 validation images. Estimate paired simple effects of the first step holding steps 2-32 fixed, and vice versa. Main question: is first-step damage still visible at 675, or is the later high-rate interval more consequential? These interventions do not match LR sums. They test two specific discrete changes, not optimal schedules. Report all paths and any sign reversals. No new controller will be tuned. This is the last training screen in this review.
