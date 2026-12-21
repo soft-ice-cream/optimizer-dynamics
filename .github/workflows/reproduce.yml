@@ -19,3 +19,5 @@ jobs:
       - run: python -m pip install numpy==2.2.6
       - run: python -B finite_window.py
       - run: python -B -m unittest discover -s tests -v
+      - run: python -B resoss_drift/confirm_theory.py
+      - run: python -B audit.py

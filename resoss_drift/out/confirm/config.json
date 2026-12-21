@@ -1,0 +1,40 @@
+{
+  "seeds": [
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007
+  ],
+  "pairs": 4,
+  "histories": 3,
+  "K": 16,
+  "beta": 0.9,
+  "m": 30,
+  "torch": "2.9.0.dev20250909+cu128",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "checks": {
+    "pre_sum_max": 0.0,
+    "velocity_errors": [
+      9.858922567218542e-10,
+      4.0046870767446174e-10,
+      2.5443732711016853e-10,
+      5.336478351228302e-11
+    ]
+  },
+  "A": {
+    "lr": 0.0001,
+    "initial_velocity": 0,
+    "pools": [
+      1,
+      2,
+      16
+    ]
+  },
+  "B": {
+    "lr": 0.001,
+    "history_epochs": 24,
+    "shared_suffix": true
+  }
+}
