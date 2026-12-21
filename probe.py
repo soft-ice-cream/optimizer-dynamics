@@ -87,4 +87,4 @@ if __name__=='__main__':
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as f:
             print("\n".join(lines),file=f)
     with open("probe.json","w",encoding="utf8") as f:
-        json.dump(report,f)
+        json.dump(a.tolist(),f,allow_nan=False)
