@@ -1,0 +1,287 @@
+{
+  "model-results-001.zip": [
+    "optimizer-dynamics",
+    "73a47af05f97cb2fb34d30ee2d8bac993e6243b99bc0504200caa310eddc0614",
+    118057261
+  ],
+  "model-results-002.zip": [
+    "optimizer-dynamics",
+    "19baee20cf059d6fae9f3f62b0f76ec62f43949f42c22bb4faad4907f0e179bb",
+    115026739
+  ],
+  "model-results-003.zip": [
+    "optimizer-dynamics",
+    "033d76b6666c7f359c8416dc7bf99ec86bbf53e76b216fb49d35e3bd12e51c2a",
+    65989011
+  ],
+  "model-results-004.zip": [
+    "optimizer-dynamics",
+    "febfcfb75ef1c2fb4b7f8696d810938be0c67808f6038179894467245ddd40b8",
+    40421215
+  ],
+  "model-results-005.zip": [
+    "optimizer-dynamics",
+    "bc967f93b0340702f960234a32bbd15660228675766232522b4f7a107192d047",
+    42408061
+  ],
+  "model-results-006.zip": [
+    "optimizer-dynamics",
+    "7a6f7f8f1af2302b58b04fed2a821b0e037f954290b20b7b2b557b11a9151b93",
+    120120037
+  ],
+  "resoss_adaptive.zip": [
+    "optimizer-dynamics",
+    "5474c69fd3e9e0f536a1989a05e7c762f4ca47919d64bf01aada2144e3a5227e",
+    411985089
+  ],
+  "resoss_adaptive_risk.zip": [
+    "optimizer-dynamics",
+    "a36a8ca8f1b4b52ce80a36f1e56e9b47a374784792c9845b8a04542ae66c4cc7",
+    366901
+  ],
+  "resoss_adaptive_update.zip": [
+    "optimizer-dynamics",
+    "b85687ad9647e20f32e2397c5d3b3175c6d14e66b71006fcd2c7db569e2f209b",
+    1406508
+  ],
+  "resoss_analysis.zip": [
+    "optimizer-dynamics",
+    "544ba72787ee7f9449510de54679d2161a166032c17791afdc1992daca0321c6",
+    1875838
+  ],
+  "resoss_budget.zip": [
+    "optimizer-dynamics",
+    "542545da5f7c4c9a7f9128a2d55636ea69969acbe6c1e2be5163fedfaf5285b3",
+    59133483
+  ],
+  "resoss_direct.zip": [
+    "optimizer-dynamics",
+    "04b7e2cf819f568383c049cffc0291b8675da9e1f352876c78d00d69614dbeef",
+    29966668
+  ],
+  "resoss_direction.zip": [
+    "optimizer-dynamics",
+    "79ac503875ab99563a2c86ba9537bac787ba0293adb19c99edd2f53af637ffd9",
+    28001178
+  ],
+  "resoss_dual.zip": [
+    "optimizer-dynamics",
+    "d5acd2b45193d8f4658d0230b0bafce01263b49c0aaffc6acd5a365899b37ba4",
+    74550279
+  ],
+  "resoss_empirical.zip": [
+    "optimizer-dynamics",
+    "562f5a5d8b39bacb06e42462cf225cb23156a6ac2c8e5d938c1c6c65cf0fe945",
+    10190974
+  ],
+  "resoss_joint.zip": [
+    "optimizer-dynamics",
+    "124e9fc2c4ac631220379fef4da79184e9d4fa0967628d7f3ec1b05e42e4c4f9",
+    30759307
+  ],
+  "resoss_next.zip": [
+    "optimizer-dynamics",
+    "bde495ebdbc749e002eb9eb6238f755e50fa1a510c8f7f3d4b21d29c7f065d79",
+    21341
+  ],
+  "resoss_rederive.zip": [
+    "optimizer-dynamics",
+    "f75ec625abf87e00a49a71880e90025bb32e4d2d7bc3c00efb7e69aff635051d",
+    14574770
+  ],
+  "resoss_reliability.zip": [
+    "optimizer-dynamics",
+    "03b8dfd96ad9fdcf0377c752f68bada730a140f358d5bfea43fb73338c07a192",
+    4950116
+  ],
+  "resoss_review.zip": [
+    "optimizer-dynamics",
+    "40ef4c30cf294fc75a90bd6d18a6bf6e55fb9479ecbad3f23bd4c73d380483c8",
+    37762
+  ],
+  "resoss_risk.zip": [
+    "optimizer-dynamics",
+    "0c403d89861f67c9e75c878ecb03b8c0263c8061a0b1d6ddc2a03351a2f81aed",
+    56589885
+  ],
+  "resoss_slow.zip": [
+    "optimizer-dynamics",
+    "f34270de43773a65b85f76eb52539cbbdffd9e64c1372d4716d36541324429e6",
+    480049208
+  ],
+  "resoss_v2.zip": [
+    "optimizer-dynamics",
+    "fdd1dd3d8641573707a3ac6a60a7cc047da37e771143b93df5593001055319d7",
+    1572744
+  ],
+  "resoss_v3.zip": [
+    "optimizer-dynamics",
+    "6a698ebb45e089d1328194eb91a6e154d11a9703df470843cc94f100d66f44d8",
+    23972222
+  ],
+  "state_tracking.zip": [
+    "optimizer-dynamics",
+    "82401045cd1c6cf493530d16f46e0058ec53814582678fa1482cc2bd39f37095",
+    1131739
+  ],
+  "stochastic_dynamics_demo.zip": [
+    "optimizer-dynamics",
+    "2e1c27f542e77edc74619096cee837c17c433f8bc5a28c25011c28b610701d8f",
+    595760
+  ],
+  "source-full.zip": [
+    "optimizer-dynamics",
+    "6ce5865380c0bf5d7f6a1cf4e9893808cfa37114dab968533efd06e42a80859e",
+    133449236
+  ],
+  "resoss_adaptive_evidence.zip": [
+    "optimizer-dynamics-archive-2",
+    "13796199c8b8080a164ccaad0340b63c2c60f002bd5281f5f60833353009bb69",
+    1632976981
+  ],
+  "model-results-007.zip": [
+    "optimizer-dynamics-archive-2",
+    "2b8b9c751426d09fbbdb0e0c5f34f77d92d89d6b98be548927bf5247b12c2b52",
+    102554403
+  ],
+  "model-results-008.zip": [
+    "optimizer-dynamics-archive-2",
+    "4fbb10470b04856be5f4d5c02b9c2c8a4d0b8e5cfa5fa167acb96c450f1cb532",
+    67142267
+  ],
+  "model-results-009.zip": [
+    "optimizer-dynamics-archive-2",
+    "1f2f9e4bc796882ebc39034c488567d2daceda39e83134949d9f9f2da59ab986",
+    90846709
+  ],
+  "model-results-010.zip": [
+    "optimizer-dynamics-archive-2",
+    "0e5e668b414a8c38ad7de0628cf0a2d0f200e53a714f82dc2c51e5173568e108",
+    112996557
+  ],
+  "model-results-011.zip": [
+    "optimizer-dynamics-archive-2",
+    "930a1588bbc0c5be26326066392a9db2d071b25d11441fcbd7eb18b2405778dc",
+    101028349
+  ],
+  "model-results-012.zip": [
+    "optimizer-dynamics-archive-2",
+    "5eec00d6ed215146e2673ee1ebd97a7405016b342ed8f62b14b1d2a6a7a13078",
+    108401489
+  ],
+  "model-results-013.zip": [
+    "optimizer-dynamics-archive-3",
+    "a6934846f373683956a3e5f9eb4a16983e0734c1d5efa7066238aeb2b05bc671",
+    117982428
+  ],
+  "model-results-014.zip": [
+    "optimizer-dynamics-archive-3",
+    "9e747d4d1c5d6addfc3bd7d5dca35c63380d0f2318ac8092720ce6dbe4942c64",
+    114012533
+  ],
+  "model-results-015.zip": [
+    "optimizer-dynamics-archive-3",
+    "12ed22cb3e4a473a4f73365120ad54ea5323282c87905c0fc4dfcdcd7ea177f7",
+    115854144
+  ],
+  "model-results-016.zip": [
+    "optimizer-dynamics-archive-3",
+    "c8f873d96939f412d1d5660da8407a1397e9c4da074c619f9cc87a9adc10ff7d",
+    116257242
+  ],
+  "model-results-017.zip": [
+    "optimizer-dynamics-archive-3",
+    "9bb462d691a80acad6dc235491a9304d1605e3633668f683d11d110d6683817b",
+    116775897
+  ],
+  "model-results-018.zip": [
+    "optimizer-dynamics-archive-3",
+    "d31dc425a5c484f43e12d86a4f7d26338e6b11f19003510c6fd301b501ef8c7e",
+    105149119
+  ],
+  "model-results-019.zip": [
+    "optimizer-dynamics-archive-3",
+    "da45f28e604054f564b6ba8068d65240f8a08ca2cce15a2be7dfa8d7a0a1c6c2",
+    119030117
+  ],
+  "model-results-020.zip": [
+    "optimizer-dynamics-archive-3",
+    "f83637e870c1189d5bba69a9d2794d9226961e81f4dc35180b0fd6c1efb6d0e8",
+    117270871
+  ],
+  "model-results-021.zip": [
+    "optimizer-dynamics-archive-3",
+    "4ccb77881071b5e6747d1e08d2a50e2b6c23a6926e8bcf97364e81735c6a5259",
+    118459241
+  ],
+  "model-results-022.zip": [
+    "optimizer-dynamics-archive-3",
+    "9f15d3cb84338596bf8c7f8bfe037ae7879f8c1bc7bdc8dffc7847de33784657",
+    117496237
+  ],
+  "model-results-023.zip": [
+    "optimizer-dynamics-archive-3",
+    "17e0c6e55a3cd1123c2edf3d89ac7866d197078b7f18be51eb9a6262d8506dff",
+    118110281
+  ],
+  "model-results-024.zip": [
+    "optimizer-dynamics-archive-3",
+    "f7d3e38a3471b26464757a06d33cda823e62259d9fd25533a804ac1e8080b134",
+    104920175
+  ],
+  "model-results-025.zip": [
+    "optimizer-dynamics-archive-3",
+    "c5bfedb63a123f0bdc001aa27d37c1363c0b7e29d2ae6bd0183ffb66010ff9e9",
+    90430083
+  ],
+  "model-results-026.zip": [
+    "optimizer-dynamics-archive-3",
+    "238507fc203ded3235cf7bf41266993bac6238b0cc1c2763b2a2110b720efbec",
+    113210028
+  ],
+  "model-results-027.zip": [
+    "optimizer-dynamics-archive-3",
+    "717d50bdfe792d506300fe4e42f4c5f04fea32610a1867ac99c1a6f73447bfcf",
+    103982597
+  ],
+  "model-results-028.zip": [
+    "optimizer-dynamics-archive-3",
+    "297ffd562ea6c2370e50abd9d5cfde5737a0ac87ac3bab212786939bde61c6c4",
+    101750862
+  ],
+  "model-results-029.zip": [
+    "optimizer-dynamics-archive-3",
+    "1407a4e1f776aa770a3646ead8d59096e82f36a968e80bfaf8a19ce2e23fa204",
+    103036403
+  ],
+  "model-results-030.zip": [
+    "optimizer-dynamics-archive-3",
+    "ff9bc434f964386c62d6c18be6c53d2db0a7407b88dec315ac81ec5fa6120fac",
+    89343652
+  ],
+  "model-results-031.zip": [
+    "optimizer-dynamics-archive-3",
+    "8a463920aa6b47cd79ab4318918d691745a9f5414d2f4b467264f2a4467e994d",
+    35210061
+  ],
+  "model-results-032.zip": [
+    "optimizer-dynamics-archive-3",
+    "b39fb0fce05b359b468d6d6fe2995fc887fb505a4cc71659c32c9d6601628eaf",
+    32526104
+  ],
+  "model-results-033.zip": [
+    "optimizer-dynamics-archive-3",
+    "151391f1f48b073497b413429ce57217ae443e5688e87394442d15a2c465a04e",
+    94481232
+  ],
+  "model-results-034.zip": [
+    "optimizer-dynamics-archive-3",
+    "5aa0554404953f517de724bf54dbc0e7ff5245ac3eef8d10eea7c04cfa2c11b0",
+    93297000
+  ],
+  "model-results-035.zip": [
+    "optimizer-dynamics-archive-3",
+    "d38ca7a145cd88612fd67b0e74ba3cd5e08c11937eb71652074aa9ae53ba8f44",
+    55032028
+  ]
+}
