@@ -1,0 +1,35 @@
+name: ViT phase 1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase1/**'
+      - '.github/workflows/vit-phase1.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check schedules and independent decision tests
+        run: python -B phase1/checks.py
+      - name: Recompute paired trajectories, effects and regrets
+        if: hashFiles('phase1/data/4101.json') != ''
+        run: |
+          python -B phase1/audit.py --output reproduction | tee review.txt
+          diff -ru phase1/summary reproduction
+          echo '### ViT paired validation' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          cat review.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - name: Recompute seed-level uncertainty from the raw curves
+        if: hashFiles('phase1/data/4101.json') != ''
+        run: python -B phase1/paired.py >> "$GITHUB_STEP_SUMMARY"
