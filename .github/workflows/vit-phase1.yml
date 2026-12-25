@@ -30,12 +30,17 @@ jobs:
             seed=$(basename "$f" .json)
             python -B phase1/audit.py --seeds "$seed" --output "single-$seed"
           done
+      - name: Independently recompute supplementary response bounds
+        run: |
+          python -B phase1/interaction.py --output supplemental
+          python -B phase1/extra.py --output supplemental
       - name: Recompute paired trajectories, effects and regrets
         if: hashFiles('phase1/summary/overview.csv') != ''
         run: |
           set -euo pipefail
           python -B phase1/audit.py --output reproduction | tee review.txt
           diff -ru phase1/summary reproduction
+          diff -ru phase1/supplemental supplemental
           echo '### ViT paired validation' >> "$GITHUB_STEP_SUMMARY"
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           cat review.txt >> "$GITHUB_STEP_SUMMARY"
