@@ -21,9 +21,19 @@ jobs:
           python-version: '3.13'
       - name: Check schedules and independent decision tests
         run: python -B phase1/checks.py
-      - name: Recompute paired trajectories, effects and regrets
-        if: hashFiles('phase1/data/4101.json') != ''
+      - name: Recompute each finished seed independently
+        if: hashFiles('phase1/data/*.json') != ''
+        shell: bash
         run: |
+          set -euo pipefail
+          for f in phase1/data/*.json; do
+            seed=$(basename "$f" .json)
+            python -B phase1/audit.py --seeds "$seed" --output "single-$seed"
+          done
+      - name: Recompute paired trajectories, effects and regrets
+        if: hashFiles('phase1/summary/overview.csv') != ''
+        run: |
+          set -euo pipefail
           python -B phase1/audit.py --output reproduction | tee review.txt
           diff -ru phase1/summary reproduction
           echo '### ViT paired validation' >> "$GITHUB_STEP_SUMMARY"
@@ -31,5 +41,5 @@ jobs:
           cat review.txt >> "$GITHUB_STEP_SUMMARY"
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
       - name: Recompute seed-level uncertainty from the raw curves
-        if: hashFiles('phase1/data/4101.json') != ''
+        if: hashFiles('phase1/summary/overview.csv') != ''
         run: python -B phase1/paired.py >> "$GITHUB_STEP_SUMMARY"
