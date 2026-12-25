@@ -135,7 +135,8 @@ def main():
     for s in seeds:
         path=BASE/'data'/f'{s}.json'
         item,h=parse(path,s)
-        hashes.append({'seed':s,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+        # Hash LF-normalized JSON so the Windows writer and GitHub Linux agree.
+        hashes.append({'seed':s,'sha256_lf':hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()})
         allh[s]=h
         for a in ARMS:
             hits.append(hitting(s,a,h))

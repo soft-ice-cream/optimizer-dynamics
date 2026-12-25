@@ -47,4 +47,5 @@ def report():
             emit('score − '+k+' (regret)',t,[paired(s) for s in SEEDS])
 
 if __name__=='__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     report()
