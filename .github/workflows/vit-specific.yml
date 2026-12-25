@@ -1,0 +1,35 @@
+name: Image-specific response on CPU
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase1/specific.py'
+      - '.github/workflows/vit-specific.yml'
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -B -u -m phase1.specific
+      - name: Publish aggregate check only
+        run: |
+          echo '### Image-specific response on real CIFAR-10 training data' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat specific.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: specific-summary
+          path: specific.json
+          retention-days: 3
