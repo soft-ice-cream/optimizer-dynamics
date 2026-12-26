@@ -1,0 +1,33 @@
+name: ViT local stiffness on gradient directions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase2/ritz.py'
+      - '.github/workflows/vit-ritz.yml'
+permissions:
+  contents: read
+jobs:
+  response:
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [6601, 6602]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -B -u -m phase2.ritz --seed ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ritz-${{ matrix.seed }}
+          path: ritz-${{ matrix.seed }}.json
+          retention-days: 3
