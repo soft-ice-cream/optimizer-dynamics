@@ -60,6 +60,70 @@ def variable_H():
     assert constant < 0 < changing and abs(changing-3.37493e-7)<1.e-11
 
 
+def random_stiffness():
+    """All sample curvatures SPD, yet both modal drifts can get worse."""
+    theta = np.pi/8
+    U = np.array([[np.cos(theta),-np.sin(theta)],[np.sin(theta),np.cos(theta)]])
+    w = np.array([1.,np.sqrt(2.)])
+    e = np.array([.2,1.])
+    v = np.array([.01,9.])
+    s = 1/(np.sqrt(v)+1)
+    K = (U*w**2)@U.T
+    F = .4*np.ones((2,2))+.01*np.eye(2)
+    probs = [.01,.99]
+    Ks = [F/probs[0],(K-F)/probs[1]]
+    inv = 1/np.sqrt(s)
+    H = K*inv[:,None]*inv
+    Hs = [m*inv[:,None]*inv for m in Ks]
+    assert min(np.linalg.eigvalsh(k).min() for k in Hs)>0
+    assert np.allclose(sum(p*m for p,m in zip(probs,Hs)),H)
+    A = np.zeros((2,2))
+    for prob,k in zip(probs,Ks):
+        X = U*(k@U)
+        A += prob*((X.T/(4*np.sqrt(v)))@X)
+    assert A[0,1] < 0 and np.linalg.eigvalsh(A)[0] > 0
+    phi = np.arange(32)*2*np.pi/32
+    phase = np.stack(np.meshgrid(phi,phi,indexing="ij"),axis=-1)
+    q = (np.sqrt(2*e)*np.cos(phase)/w@U.T)*np.sqrt(s)
+    p = (-np.sqrt(2*e)*np.sin(phase)@U.T)/np.sqrt(s)
+    gs = [q@matrix for matrix in Hs]
+    second = sum(weight*g*g for weight,g in zip(probs,gs))
+    kappa = 3.
+    z = response(second,w,kappa)
+    x = kappa**2
+    den = (x+(w[0]-w[1])**2)*(x+(w[0]+w[1])**2)
+    pred = (-2*np.diag(A)*e**2/(x+4*w*w)
+            -4*A[0,1]*e.prod()*(x+w[::-1]**2-w**2)/den)
+    def energy(q,p,v):
+        t = np.sqrt(1/(np.sqrt(v)+1))
+        eig,B = np.linalg.eigh(t[..., :,None]*H*t[...,None,:])
+        Q = np.einsum("...ij,...i->...j",B,q/t)
+        P = np.einsum("...ij,...i->...j",B,p*t)
+        return (eig*Q**2+P**2)/2
+    def Fv(scale):
+        return energy(q,p,v+scale*(z-second)).mean((0,1))
+    # Fourth-order numerical derivative with the physical state held fixed.
+    r = 1.e-6
+    empirical = (Fv(-2*r)-8*Fv(-r)+8*Fv(r)-Fv(2*r))/(12*r)
+    print("random stiffness",A,"prediction",pred,"independent",empirical)
+    assert np.all(pred>0) and max(abs(empirical-pred)) < 2.e-6
+    for delta in (.001,.0001,.00001):
+        h = delta**2
+        r = kappa*delta
+        rate = 1/(1/h-1/r+1)
+        diff = np.zeros(2)
+        for weight,g in zip(probs,gs):
+            pn = (1-h)*p-delta*g
+            def energy_after(vn):
+                return energy((1-h)*q+delta*pn/(np.sqrt(vn)+1),pn,vn)
+            base = energy_after((1-h)*v+h*g**2)
+            filtered = energy_after((1-rate)*v+rate*((1-r)*z+r*g**2))
+            diff += weight*((filtered-base).mean((0,1))/h)
+        print("random stiffness discrete change",delta,diff)
+        if delta==.00001:
+            assert max(abs(diff-pred))<.003
+
+
 def stiffness():
     rows=[]
     for seed in (6601,6602):
@@ -80,11 +144,16 @@ def stiffness():
             beta=1-nu
             cos=(1+beta-nu*w)/(2*np.sqrt(beta))
             each=np.abs(cos)<1
+            eigval, basis = np.linalg.eigh(g)
+            assert min(eigval)>0 and max(eigval)/min(eigval)<1.e8
+            inv = basis/np.sqrt(eigval)
+            min_leak = np.sqrt(max(0.,np.linalg.eigvalsh(inv.T@perp@inv)[0]))
+            assert min_leak<=min(rel)+1e-10
             print(seed,arm,"eigenvalues",w,"off",rel,"pooled",total,"oscillatory",each)
             for j in range(4):
                 cycles=np.arccos(np.clip(cos[j],-1.,1.))/(2*np.pi*(-np.log(beta))) if each[j] else 0.
                 rows.append(dict(seed=seed,arm=arm,mode=j,eigenvalue=w[j],leak=rel[j],
-                                 total=total,skew=obj["skew"],complex_pair=int(each[j]),
+                                 total=total,min_leak_all=min_leak,skew=obj["skew"],complex_pair=int(each[j]),
                                  cycles_per_energy_efold=cycles))
     save("stiffness",rows)
 
@@ -92,4 +161,5 @@ def stiffness():
 if __name__ == "__main__":
     resonance()
     variable_H()
+    random_stiffness()
     stiffness()
