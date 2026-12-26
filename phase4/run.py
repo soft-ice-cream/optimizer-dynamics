@@ -54,7 +54,7 @@ def locked(b, samples):
     return unit, fallback, float(j)
 
 
-def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None):
+def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None, extra=False):
     def clock():
         if device == 'cuda':
             torch.cuda.synchronize()
@@ -175,8 +175,10 @@ def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None):
         direct.mul_(1-rate(j,arm)*wd.double())
     # Only generate held-out orders and crops after the directions are frozen.
     previews, seen, probes = [], [], []
-    for i in range(4):
-        if i==2:
+    # Only the separate two-draw supplement enables extra. Its draws have no actions.
+    sequence = range(4,6) if extra else range(4)
+    for i in sequence:
+        if not extra and i==2:
             candidates, fallback, predicted = locked(b, previews)
             xs = {k: mid-r*z for k,z in candidates.items()}
             assert all(float(x.min())>=0 for x in xs.values())
@@ -184,7 +186,7 @@ def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None):
                        predicted_J=r*predicted, locked_seconds=clock()-start,
                        lock_order=[d['ids'] for d in out['draws']])
             print(arm, seed, 'locked', round(clock()-start,1),flush=True)
-        if i>=2:
+        if not extra and i>=2:
             assert 'unit' in out and len(out['lock_order'])==2
         key = 10*seed+i
         order_gen = torch.Generator().manual_seed(10_000_000+key)
@@ -219,7 +221,7 @@ def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None):
                    back_seconds=t4-t3,full_seconds=t2-t1+t4-t3)
         if i<2:
             previews.append(vec)
-        else:
+        elif not extra:
             losses, accuracy, parts = {'base':base}, {'base':base_acc}, {'base':base_parts}
             errors = {}
             for k,x in xs.items():
@@ -242,7 +244,10 @@ def run(seed, arm, smoke=False, device='cpu', target=None, cpu_batch=None):
     out['probe_overlap'] = [[len(x&y) for y in probes] for x in probes]
     out['probe_in_preview'] = [len(x & (seen[0]|seen[1])) for x in probes[2:]]
     out['total'] = clock()-start
-    assert len(set(d['ids'] for d in out['draws']))==4
+    assert len(set(d['ids'] for d in out['draws']))==len(sequence)
+    assert [d['i'] for d in out['draws']]==list(sequence)
+    if extra:
+        assert 'unit' not in out and all('losses' not in d for d in out['draws'])
     payload = json.dumps(out,allow_nan=False,separators=(',',':'))+'\n'
     if not smoke:
         with target.open('x',encoding='utf8',newline='\n') as f:
@@ -258,7 +263,10 @@ def main():
     parser.add_argument('--out',type=Path,default=Path('.'))
     parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--resume',action='store_true')
+    parser.add_argument('--extra',action='store_true',help='Two new derivative measurements only (indices 4,5)')
     args = parser.parse_args()
+    if args.extra:
+        assert args.arm and args.seed in (6807,6808) and args.device=='cpu'
     assert (args.arm is None)==(args.seed is None)
     jobs=[(arm,seed) for seed in range(6801,6809) for arm in 'WR']
     if args.arm:
@@ -281,15 +289,16 @@ def main():
     begin=perf_counter()
     with sdpa_kernel(SDPBackend.MATH):
         for arm,seed in jobs:
-            path=args.out/f'conditional-{arm}-{seed}.json'
+            label='extra' if args.extra else 'conditional'
+            path=args.out/f'{label}-{arm}-{seed}.json'
             if args.resume and path.exists():
                 d=json.loads(path.read_text(encoding='utf8'))
                 assert (d['arm'],d['seed'],d['backend'])==(arm,seed,args.device)
-                assert len(d['draws'])==4 and d['total']>0
+                assert [z['i'] for z in d['draws']]==([4,5] if args.extra else [0,1,2,3]) and d['total']>0
                 continue
             if not args.smoke and path.exists():
                 raise FileExistsError(path)
-            x=run(seed,arm,args.smoke,args.device,path,batch)
+            x=run(seed,arm,args.smoke,args.device,path,batch,extra=args.extra)
             print('checked',arm,seed,'alpha',x['alpha'],'replay',x['max_replay'],
                   'elapsed',round(perf_counter()-begin,1),flush=True)
 
