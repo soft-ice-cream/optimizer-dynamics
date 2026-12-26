@@ -14,7 +14,7 @@ def close(k, u, v, table):
     x, y = float(u), float(v)
     assert math.isfinite(x) and math.isfinite(y)
     # Near zero, eigensolver finite differences can have amplified rounding errors.
-    absolute = {"signed_modes": 3e-8, "modes": 2e-9, "powers": 2e-9, "beat_one":3e-8}.get(table, 1e-11)
+    absolute = {"signed_modes": 3e-8, "modes": 2e-9, "powers": 2e-9, "beat_one":3e-8, "split":1e-5}.get(table, 1e-11)
     return math.isclose(x,y,rel_tol=1e-7,abs_tol=absolute)
 
 
@@ -33,5 +33,5 @@ def verify(stem):
 
 if __name__ == "__main__":
     for stem in ("directions","decomposition","propagation","modes","signed_modes",
-                 "mechanism","limit","powers","beat_one","beat_path","stiffness"):
+                 "mechanism","limit","powers","beat_one","beat_path","stiffness","split"):
         verify(stem)

@@ -9,6 +9,7 @@ on:
       - 'phase2/limits.py'
       - 'phase2/beat.py'
       - 'phase2/edges.py'
+      - 'phase2/split.py'
       - 'phase2/*.json'
       - 'phase2/*.csv'
       - 'phase2/compare.py'
@@ -31,5 +32,6 @@ jobs:
       - run: python -B -u -m phase2.checks
       - run: python -B -u -m phase2.beat
       - run: python -B -u -m phase2.edges
+      - run: python -B -u -m phase2.split
       - run: python -B -u -m phase2.audit
       - run: python -B -u -m phase2.compare
