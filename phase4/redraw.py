@@ -17,7 +17,7 @@ import train
 ROOT=Path(__file__).resolve().parent
 
 
-def redraw(seed):
+def redraw(seed,indices=range(4)):
     order=torch.randperm(45000,generator=torch.Generator().manual_seed(10000+seed))
     all_ids=set(order.tolist())
     prior=set(order[:6600].tolist())
@@ -25,7 +25,7 @@ def redraw(seed):
     pool=order[10000:]
     assert len(all_ids)==45000 and not (prior & static) and not (set(pool.tolist()) & (prior|static))
     seen,probes,marks=[],[],[]
-    for i in range(4):
+    for i in indices:
         index=seed*10+i
         g=torch.Generator().manual_seed(10**7+index)
         a=torch.Generator().manual_seed(2*10**7+index)
@@ -100,6 +100,19 @@ def main():
                 for expected,d in zip(marks,j['draws'],strict=True):
                     assert all(d[k]==v for k,v in expected.items()),(seed,d['i'])
                 n+=1
+    nextra=0
+    for fn in sorted((ROOT/'extra').glob('extra-*.json')):
+        j=json.loads(fn.read_text(encoding='utf8'))
+        assert j['backend']=='cpu' and j['seed'] in (6807,6808)
+        fields,marks=redraw(j['seed'],range(4,6))
+        if args.native=='cpu':
+            assert initialize(j['seed'],ref[str(j['seed'])])['init']==j['init']
+        for k in fields:
+            assert fields[k]==j[k],(k,j['arm'],j['seed'])
+        for i,(expected,d) in enumerate(zip(marks,j['draws'],strict=True),4):
+            assert d['i']==i and all(d[k]==v for k,v in expected.items())
+        nextra+=1
+    print('Verified supplementary streams',nextra)
     print('Verified orders, splits and RNG consumption for',n,'files. Native starts:',args.native)
     print('All 8 seeds: uniform coordinates differ by at most 2^-26, token grids agree at 2^-22.')
 

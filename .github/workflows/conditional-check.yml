@@ -14,6 +14,9 @@ on:
       - 'phase4/transfer.py'
       - 'phase4/verify.py'
       - 'phase4/figure.py'
+      - 'phase4/more.py'
+      - 'phase4/six.py'
+      - 'phase4/extra/*.json'
       - 'phase4/cpu/*.json'
       - 'phase4/cuda/*.json'
       - 'phase4/cross/*.json'
@@ -49,3 +52,4 @@ jobs:
           python -B -m phase4.redraw --native cpu
           python -B -m phase3.check
           python -B -m phase4.joint --arm R --seed 6801 --smoke
+          python -B -m phase4.run --extra --arm W --seed 6807 --smoke

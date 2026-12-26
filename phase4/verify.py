@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 import math
 import tempfile
-from phase4 import audit, compare, frequency, identity, stats, transfer
+from phase4 import audit, compare, frequency, identity, stats, transfer, figure, more
 
 ROOT=Path(__file__).resolve().parent
 TOLERANCE=1.e-9
@@ -20,6 +20,7 @@ def tests():
     identity.self_test()
     frequency.tests()
     transfer.tests()
+    more.tests()
     assert stats.TAU==audit.TAU
     assert len(audit.PANEL)==16 and set(audit.PANEL)==set(identity.PANEL)
 
@@ -62,6 +63,9 @@ def panel(source,out,partial=False):
     orth=bykey(identity.process(source,out,partial=partial))
     symmetry=bykey(transfer.process(jobs,out))
     frequency.process(rows,out)
+    if len(rows)==16:
+        figure.evidence(rows,out)
+        figure.losses(list(symmetry.values()),out)
     assert set(jobs)==set(detailed)==set(orth)==set(symmetry)
     for a in rows:
         key=a['arm'],a['seed']
@@ -92,11 +96,14 @@ def generate(meta,out):
         if which:
             assert len(groups[tag])==meta[tag]
     actual=compare.crossed(groups['cpu'],ROOT/'cross',out/'replication')
+    refs,supplement=more.process(groups['cpu'],ROOT/'extra',out/'replication')
     hardware=compare.across(groups['cpu'],groups['cuda'],out/'replication')
     if which:
         assert meta[which]==16 and len(hardware)==min(meta['cpu'],meta['cuda'])
         assert len(list((ROOT/'cross').glob('joint-*.json')))==meta['cross']
         assert len(actual)==meta['matched']
+        assert len(refs)==meta['extra'] and len(supplement)==meta['six']
+    print('new futures',len(refs),'paired supplement',len(supplement))
     print('crossed',len(actual),'platform pairs',len(hardware),'primary',which)
 
 

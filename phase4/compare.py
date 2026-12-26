@@ -58,9 +58,11 @@ def crossed(cpu,folder,out):
         k=d['arm'],d['seed']
         require(k in PANEL and k[1]<=6804 and d['backend']=='cpu','unplanned auxiliary job')
         require(path.name==f'joint-{k[0]}-{k[1]}.json','wrong auxiliary filename')
+        keys=('arm','seed','state','init','order','torch','r','alpha')
+        reason='absent' if k not in cpu else ','.join(a for a in keys if d[a]!=cpu[k][a])
         index.append(dict(arm=k[0],seed=k[1],file=path.name,sha256=sha,
-                          matched=int(k in cpu),init=d['init'],state=d['state']))
-        if k in cpu:
+                          matched=int(not reason),unmatched=reason,init=d['init'],state=d['state']))
+        if not reason:
             rows.append(dict(**cross_row(d,cpu[k]),sha256=sha))
     rows.sort(key=lambda row:PANEL.index((row['arm'],row['seed'])))
     dump(out/'cross-sources.csv',index)
@@ -68,7 +70,7 @@ def crossed(cpu,folder,out):
     if not rows:
         return rows
     text=['# 交换终端梯度的补充检查','',
-          '只使用能和 GitHub CPU 主作业核对的记录。检查初始化、状态、顺序、静态向量、两次预演、两个末端直接投影和两条对角伴随。'
+          '只使用能和 GitHub CPU 主作业核对的记录。检查初始化、第 33 步参数、顺序、静态向量、两次预演、两个末端直接投影和两条对角伴随。'
           '详见[补充方案](../CROSS.md)和[原始数值](cross.csv)。','',
           '下表为预演 1、2 向盲评 3、4 的有序划分。前三个数值列是局部旋转斜率，联合传播等于分开取均值的传播贡献加同轨相关贡献。'
           '最后一个损失差改用两个归一化方向，正值表示同轨配对方向的一阶表现比交换终端后的方向好。量纲均为 10⁻⁶ nats/图。'
@@ -84,7 +86,7 @@ def crossed(cpu,folder,out):
             line=[arm,str(v['seed'])]+[f"{v[k]*1e6:+.4f}" for k in
                      ('combined','transmission','joint','paired_minus_cross')]+[f"{v['cos']:.6f}"]
             text.append('|'+'|'.join(line)+'|')
-    text.extend(['',f"完成 {len(index)}/8 份补充计算，可与主矩阵核对的为 {len(rows)}/8。"
+    text.extend(['',f"完成 {len(index)}/8 份补充计算，可与主矩阵核对的为 {len(rows)}/8。来源与未配对原因见[核对清单](cross-sources.csv)。"
                  f"最大对角或参考向量相对误差为 {max(v['diag_error'] for v in rows):.3g}。"
                  '这组比较没有对交换后的方向执行有限干预。同轨相关可以来自网络状态、随机批次、读出排除规则等多种因素，无法单独识别相位或优化器记忆。'])
     (out/'cross.md').write_text('\n'.join(text)+'\n',encoding='utf8',newline='\n')
