@@ -1,0 +1,33 @@
+{
+  "backend": "cpu",
+  "coeffs": {
+    "R": {
+      "34": 1.0,
+      "38": 1.465622269230678,
+      "48": 0.21825570032808603
+    },
+    "W": {
+      "34": 1.0,
+      "38": 0.7080945244750968,
+      "48": 0.06793326175145416
+    }
+  },
+  "sources": {
+    "memory-R-7101.json": "c5b1219856e763705c8f3339431fd42e8cbe4433a59a58a327e124d6c6f3431e",
+    "memory-R-7102.json": "e58219980aa61a712d114e122cead1409b53fe3270997d92f9e285739fb059be",
+    "memory-R-7103.json": "7cf36cb474945fbc4fb76c47df4ee75b53c173299b2708778a2e75c0711a7be1",
+    "memory-R-7104.json": "79c55e893434e66aed73e70149b06ad1f8abe454691715fb0256b7a9a8c02446",
+    "memory-R-7105.json": "5c5a8e48f9daf99034ed4ec28dda253e33522c0839e368808bc0d54723b81c2b",
+    "memory-R-7106.json": "2d664b154d7e4e43cf081fb9e9254b45bc2682913c43f03181c9fdf6d75a5484",
+    "memory-R-7107.json": "e279c6daa31ae10f63758b11903055c852154bf2cebb734e60dd92436f95deca",
+    "memory-R-7108.json": "5b8dc2d5cef239e596b494e5b2e3f0587ea937c7d5b5f91a6dc52a21b71ca3b3",
+    "memory-W-7101.json": "55038e6c983df6ab3797ac5fc3406fe9c2d2a1a7fb3d9a7181591b9d4e04b538",
+    "memory-W-7102.json": "a482601a1856eb300f16cd0096af524592c8960c0d8885669895a891c7742c3c",
+    "memory-W-7103.json": "7186c3d1aaff753a4fa186ff5d50ade7eaff6b28a980ac4cf72bf5b494752720",
+    "memory-W-7104.json": "3a6f5fcf97629ae76af30ca3654dfbac709324c6f42281a37124694bd3bffa35",
+    "memory-W-7105.json": "04dafcfc1671bcc3817f71b60ff01126c43fb17b5e2efcac58cc57b046388463",
+    "memory-W-7106.json": "31eea2f463f343faedfc240716abd6f1f4308551cc1497bb2ec4b1806a403eb7",
+    "memory-W-7107.json": "f6abad1536ac21c742e7002a0d04945154d47ab698467e095652512f43057dc8",
+    "memory-W-7108.json": "7fdf35a1bec6b2ed034281c6669896023509a296234054b3ee7ceed5eda11e66"
+  }
+}
