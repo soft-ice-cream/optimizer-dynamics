@@ -1,0 +1,35 @@
+name: Check directional response and averaging
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase2/audit.py'
+      - 'phase2/checks.py'
+      - 'phase2/limits.py'
+      - 'phase2/beat.py'
+      - 'phase2/edges.py'
+      - 'phase2/*.json'
+      - 'phase2/*.csv'
+      - 'phase2/compare.py'
+      - '.github/workflows/directions-audit.yml'
+permissions:
+  contents: read
+jobs:
+  math:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -B -u -m phase2.limits
+      - run: python -B -u -m phase2.checks
+      - run: python -B -u -m phase2.beat
+      - run: python -B -u -m phase2.edges
+      - run: python -B -u -m phase2.audit
+      - run: python -B -u -m phase2.compare
