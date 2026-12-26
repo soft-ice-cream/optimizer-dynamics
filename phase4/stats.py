@@ -1,6 +1,6 @@
 """Independent conditional-redraw statistics. Python standard library only.
 
-python -Bm phase4.stats --data phase4/cuda --out phase4/results
+python -Bm phase4.stats --data phase4/cpu --out phase4/recheck
 python -Bm phase4.stats --test
 """
 import argparse

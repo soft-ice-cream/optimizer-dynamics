@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="758" viewBox="0 0 1140 758" role="img" aria-labelledby="title desc">
+<title id="title">自己的预演算出的优势，换一组未来还剩多少</title><desc id="desc">按三种配对的对称一阶诊断。蓝点是预演内优势，方块是相同方向转到另一组未来时的收益。</desc>
+<rect width="1140" height="758" fill="#ffffff"/>
+<g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="32.00" y="46.00" text-anchor="start" font-size="28" fill="#132f43" font-weight="650">自己的预演算出的优势，换一组未来还剩多少</text>
+<text x="32.00" y="78.00" text-anchor="start" font-size="17" fill="#445e70" font-weight="400">相对各个对照的平均一阶交叉熵改善，单位 10^(-6) nats/图。每个起点的三种分组等权平均。</text>
+<circle cx="43.00" cy="112.00" r="6" fill="#255893"/>
+<text x="60.00" y="118.00" text-anchor="start" font-size="16" fill="#255893" font-weight="500">在选向的两条轨迹上评价</text>
+<rect x="338.00" y="106.00" width="12.00" height="12.00" rx="1" fill="#006653"/>
+<text x="360.00" y="118.00" text-anchor="start" font-size="16" fill="#006653" font-weight="500">换两条轨迹后仍有正收益</text>
+<rect x="628.00" y="106.00" width="12.00" height="12.00" rx="1" fill="#9a390e"/>
+<text x="650.00" y="118.00" text-anchor="start" font-size="16" fill="#9a390e" font-weight="500">换两条轨迹后收益为负</text>
+<text x="944.00" y="161.00" text-anchor="middle" font-size="16" fill="#255893" font-weight="600">自身</text>
+<text x="1051.00" y="161.00" text-anchor="middle" font-size="16" fill="#445e70" font-weight="600">迁移</text>
+<rect x="189.30" y="179.00" width="1.40" height="486.00" rx="0" fill="#e4ecf1"/>
+<text x="190.00" y="161.00" text-anchor="middle" font-size="15" fill="#445e70" font-weight="400">−30</text>
+<rect x="351.80" y="179.00" width="1.40" height="486.00" rx="0" fill="#e4ecf1"/>
+<text x="352.50" y="161.00" text-anchor="middle" font-size="15" fill="#445e70" font-weight="400">−15</text>
+<rect x="514.30" y="179.00" width="1.40" height="486.00" rx="0" fill="#7990a2"/>
+<text x="515.00" y="161.00" text-anchor="middle" font-size="15" fill="#445e70" font-weight="400">0</text>
+<rect x="676.80" y="179.00" width="1.40" height="486.00" rx="0" fill="#e4ecf1"/>
+<text x="677.50" y="161.00" text-anchor="middle" font-size="15" fill="#445e70" font-weight="400">15</text>
+<rect x="839.30" y="179.00" width="1.40" height="486.00" rx="0" fill="#e4ecf1"/>
+<text x="840.00" y="161.00" text-anchor="middle" font-size="15" fill="#445e70" font-weight="400">30</text>
+<text x="32.00" y="202.00" text-anchor="start" font-size="18" fill="#132f43" font-weight="650">预热 AdamW</text>
+<text x="32.00" y="234.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">固定静态</text>
+<rect x="645.93" y="226.50" width="91.05" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="736.98" cy="228.00" r="7" fill="#255893"/>
+<rect x="640.43" y="222.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="234.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+20.5</text>
+<text x="1051.00" y="234.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+12.1</text>
+<text x="32.00" y="288.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">同样本静态</text>
+<rect x="658.51" y="280.50" width="82.45" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="740.96" cy="282.00" r="7" fill="#255893"/>
+<rect x="653.01" y="276.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="288.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+20.9</text>
+<text x="1051.00" y="288.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+13.2</text>
+<text x="32.00" y="342.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">全部静态</text>
+<rect x="646.73" y="334.50" width="84.25" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="730.98" cy="336.00" r="7" fill="#255893"/>
+<rect x="641.23" y="330.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="342.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+19.9</text>
+<text x="1051.00" y="342.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+12.2</text>
+<text x="32.00" y="396.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">只看终点</text>
+<rect x="740.49" y="388.50" width="70.85" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="811.34" cy="390.00" r="7" fill="#255893"/>
+<rect x="734.99" y="384.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="396.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+27.4</text>
+<text x="1051.00" y="396.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+20.8</text>
+<text x="32.00" y="460.00" text-anchor="start" font-size="18" fill="#132f43" font-weight="650">RAdam</text>
+<text x="32.00" y="492.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">固定静态</text>
+<rect x="474.50" y="484.50" width="116.39" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="590.89" cy="486.00" r="7" fill="#255893"/>
+<rect x="469.00" y="480.50" width="11.00" height="11.00" rx="1" fill="#9a390e"/>
+<text x="944.00" y="492.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+7.00</text>
+<text x="1051.00" y="492.00" text-anchor="middle" font-size="17" fill="#9a390e" font-weight="600">−3.74</text>
+<text x="32.00" y="546.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">同样本静态</text>
+<rect x="518.17" y="538.50" width="102.52" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="620.69" cy="540.00" r="7" fill="#255893"/>
+<rect x="512.67" y="534.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="546.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+9.76</text>
+<text x="1051.00" y="546.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+0.29</text>
+<text x="32.00" y="600.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">全部静态</text>
+<rect x="501.02" y="592.50" width="105.84" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="606.86" cy="594.00" r="7" fill="#255893"/>
+<rect x="495.52" y="588.50" width="11.00" height="11.00" rx="1" fill="#9a390e"/>
+<text x="944.00" y="600.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+8.48</text>
+<text x="1051.00" y="600.00" text-anchor="middle" font-size="17" fill="#9a390e" font-weight="600">−1.29</text>
+<text x="32.00" y="654.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="500">只看终点</text>
+<rect x="544.75" y="646.50" width="161.18" height="3.00" rx="1" fill="#94a9bd"/>
+<circle cx="705.93" cy="648.00" r="7" fill="#255893"/>
+<rect x="539.25" y="642.50" width="11.00" height="11.00" rx="1" fill="#006653"/>
+<text x="944.00" y="654.00" text-anchor="middle" font-size="17" fill="#255893" font-weight="600">+17.6</text>
+<text x="1051.00" y="654.00" text-anchor="middle" font-size="17" fill="#006653" font-weight="600">+2.75</text>
+<text x="32.00" y="708.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="400">同一批数据用于选向和评价时，完整法的一阶优势由最优性保证。右列检验另一组独立激励上的方向。</text>
+<text x="32.00" y="736.00" text-anchor="start" font-size="16" fill="#445e70" font-weight="400">此图是补充诊断，主实验的有限干预只用第 1、2 条选向，在第 3、4 条上评价。</text>
+</g></svg>

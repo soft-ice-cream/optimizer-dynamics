@@ -1,7 +1,7 @@
 """Independent directional diagnostics for phase 4. Standard library only.
 
 python -Bm phase4.identity --self-test
-python -Bm phase4.identity --data phase4/cuda --out phase4/results
+python -Bm phase4.identity --data phase4/cpu --out phase4/recheck
 """
 from __future__ import annotations
 

@@ -259,4 +259,4 @@ $$
 
 在项目根目录运行 `python -Bm phase4.identity --self-test`。自测用有限支撑分布穷举四次独立重抽，核对分解、四次乘积、方差与正反例。无需训练环境。
 
-对单一设备的结果可运行 `python -Bm phase4.identity --data phase4/cuda --out phase4/results`。脚本只写指定结果目录中的 `identity.csv` 和 `identity.md`。`--partial` 只汇总已有的完整四元组，在报告中列出缺失起点。CSV 保留原始单位，Markdown 除特别说明外将数值乘 $10^6$。所有诊断均不改变[原定筛查](PLAN.md)。
+对单一设备的结果可运行 `python -Bm phase4.identity --data phase4/cpu --out phase4/recheck`。脚本只写指定结果目录中的 `identity.csv` 和 `identity.md`。`--partial` 只汇总已有的完整四元组，在报告中列出缺失起点。CSV 保留原始单位，Markdown 除特别说明外将数值乘 $10^6$。所有诊断均不改变[原定筛查](PLAN.md)。

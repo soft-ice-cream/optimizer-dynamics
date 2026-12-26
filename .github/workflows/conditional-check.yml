@@ -16,6 +16,7 @@ on:
       - 'phase4/figure.py'
       - 'phase4/more.py'
       - 'phase4/predict.py'
+      - 'phase4/outside.py'
       - 'phase4/results/**'
       - 'phase4/replication/**'
       - 'phase4/six.py'

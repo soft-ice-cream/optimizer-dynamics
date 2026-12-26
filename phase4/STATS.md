@@ -100,7 +100,7 @@ $$
 
 ~~~sh
 python -Bm phase4.stats --test
-python -Bm phase4.stats --data phase4/cuda --out phase4/results
+python -Bm phase4.stats --data phase4/cpu --out phase4/recheck
 ~~~
 
 加 `--partial` 可核对尚未收齐的任务。脚本只写入 `--out` 下以 `stats` 开头的文件。CSV 使用原始单位，`stats.md` 中一次量放大 $10^6$，平方量放大 $10^{12}$。

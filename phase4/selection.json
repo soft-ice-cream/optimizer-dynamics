@@ -1,6 +1,6 @@
 {
   "primary": "cpu",
-  "cuda": 14,
+  "cuda": 16,
   "cpu": 16,
   "cross": 8,
   "matched": 1,
