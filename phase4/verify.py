@@ -95,13 +95,19 @@ def generate(meta,out):
     groups={}
     for tag,dest in [(main,'results'),(other,'replication')]:
         groups[tag]=panel(ROOT/tag,out/dest,partial=tag!=which)
-        if which:
+        if meta:
             assert len(groups[tag])==meta[tag]
     actual=compare.crossed(groups['cpu'],ROOT/'cross',out/'replication')
     refs,supplement=more.process(groups['cpu'],ROOT/'extra',out/'replication')
     hardware=compare.across(groups['cpu'],groups['cuda'],out/'replication')
-    if which:
-        assert meta[which]==16 and len(hardware)==min(meta['cpu'],meta['cuda'])
+    if meta:
+        if which:
+            assert meta[which]==16
+        else:
+            assert max(meta['cpu'],meta['cuda'])<16, 'unassigned complete panel'
+        assert len(hardware)==len(set(groups['cpu']) & set(groups['cuda']))
+        if which:
+            assert len(hardware)==min(meta['cpu'],meta['cuda'])
         assert len(list((ROOT/'cross').glob('joint-*.json')))==meta['cross']
         assert len(actual)==meta['matched']
         assert len(refs)==meta['extra'] and len(supplement)==meta['six']
@@ -119,7 +125,7 @@ def verify(check=True):
         print('Partial audit only')
         return
     meta=json.loads(selection.read_text(encoding='utf8'))
-    assert meta['primary'] in ('cpu','cuda')
+    assert meta['primary'] in ('cpu','cuda',None)
     with tempfile.TemporaryDirectory() as t:
         target=Path(t) if check else ROOT
         generate(meta,target)
@@ -130,7 +136,7 @@ def verify(check=True):
                 assert wanted==recorded,(folder,wanted^recorded)
                 for name in sorted(wanted):
                     match(target/folder/name,ROOT/folder/name)
-    print('Complete panel', 'verified' if check else 'written')
+    print('Complete panel' if meta['primary'] else 'Unselected partial snapshot', 'verified' if check else 'written')
 
 
 if __name__=='__main__':
