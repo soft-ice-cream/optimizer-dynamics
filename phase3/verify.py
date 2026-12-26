@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import xml.etree.ElementTree as ET
 
-from phase3 import figure, report, replicate
+from phase3 import figure, report, replicate, sensitivity
 from phase3.audit import audit, require
 
 ROOT = Path(__file__).resolve().parent
@@ -59,6 +59,8 @@ def verify(check):
         require(check,'no primary backend selected yet')
         with tempfile.TemporaryDirectory() as tmp:
             report.process(ROOT/'cuda', Path(tmp), partial=True)
+            if (ROOT/'cpu').exists():
+                replicate.process(ROOT/'cpu',ROOT/'cuda',Path(tmp)/'hardware.csv')
         print('Intermediate checks only. No final panel selected.')
         return
     config=json.loads(control.read_text(encoding='utf8'))
@@ -75,10 +77,12 @@ def verify(check):
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(tmp) if check else ROOT
         report.process(ROOT/main, out/'results')
+        sensitivity.inspect(report.load_panel(ROOT/main)[0], out/'results')
         figure.render(out/'results')
         ET.parse(out/'results'/'differences.svg')
         if config[other]:
             report.process(ROOT/other, out/'replication', partial=(config[other]<18))
+            sensitivity.inspect(report.load_panel(ROOT/other, partial=True)[0], out/'replication')
             replicate.process(ROOT/'cpu', ROOT/'cuda', out/'replication'/'hardware.csv')
         if check:
             for p in sorted(out.rglob('*')):

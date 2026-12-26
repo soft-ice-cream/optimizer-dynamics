@@ -6,6 +6,8 @@ on:
     paths:
       - 'phase3/selection.json'
       - 'phase3/example.py'
+      - 'phase3/rounding.py'
+      - 'phase3/sensitivity.py'
       - 'phase3/feedback.py'
       - 'phase3/verify.py'
       - 'phase3/report.py'
@@ -44,3 +46,4 @@ jobs:
           python -B -m phase3.check
           python -B -m phase3.example
           python -B -m phase3.feedback
+          python -B -m phase3.rounding
