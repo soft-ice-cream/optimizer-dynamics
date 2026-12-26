@@ -55,6 +55,18 @@ def per_seed(j):
     # Convexity holds exactly for U4 <= U2 <= U1.
     require(row['U1']+1.e-13>=row['U2'] and row['U2']+1.e-13>=row['U4'],'nested means')
     require(.5*(row['gain_ref']+row['U2'])<=row['U4']+1.e-13, 'directional sandwich')
+    row['common_gap']=row['U4']-row['gain_ref']
+    require(row['common_gap']>=-1.e-13,'nonnegative realized gap')
+    # Independent reconstruction of the leave-pair-out score of each comparator.
+    for k in BASES:
+        terms=[]
+        for left,right in SPLITS:
+            for side,test in ((left,right),(right,left)):
+                _,dirs=decide(b,[ds[i] for i in side])
+                terms.append(dot(average(*(q[i] for i in test)),dirs[k]))
+        value=r*(norm(average(*q))-mean(terms))
+        require(close(value,row['common_gap']+row['gain_'+k]),'common oracle difference')
+        row['cap_'+k]=value
     return row,rows
 
 
@@ -94,6 +106,17 @@ def process(jobs,out):
         if panel:
             lines.append('|'+arm+'|'+'|'.join(f"{mean(v[k] for v in panel)*1e6:+.4f}"
                          for k in ('gain_ref','U4','U2','U1'))+'|')
+    lines+=['','## 相对于不同基准的局部余量','',
+            '在相同信息与可行半径下，若真实未来独立，最优条件方向相对于各基准的期望一阶余量，'
+            '不超过下列各估计量的期望。下表列样本均值，单位为 10⁻⁶ nats/图。'
+            '这是事后量级检查，没有样本覆盖保证，不能当作置信上限。见[分解第 5 节](../TRANSFER.md)。','',
+            '|组别|固定静态|同样本静态|合并静态|终点|与各自迁移收益的共同差距|',
+            '|---|---:|---:|---:|---:|---:|']
+    for arm in 'WR':
+        panel=[v for v in seeds if v['arm']==arm]
+        if panel:
+            keys=['cap_'+k for k in BASES]+['common_gap']
+            lines.append('|'+arm+'|'+'|'.join(f"{mean(v[k] for v in panel)*1e6:+.4f}" for k in keys)+'|')
     lines+=['','[逐起点](split.csv)和[三种划分](split-detail.csv)包含完整数值。']
     (out/'split.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     return seeds

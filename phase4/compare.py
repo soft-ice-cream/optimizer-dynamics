@@ -50,6 +50,32 @@ def cross_row(d,j):
                 seconds=d['total'])
 
 
+def local_pair(d,j):
+    # No external derivatives or held-out scores are used in this table.
+    p=d['pull']
+    require(len(p)==2 and all(len(a)==2 for a in p),'cross matrix')
+    require(all(len(z)==14 and all(map(math.isfinite,z)) for a in p for z in a),'cross vector')
+    require(0<=d['replay']<1.e-4 and d['r']>0 and norm(d['b'])>1.e-17,'admissible job')
+    for k in ('init','state','order'):
+        stamp(d[k])
+    for v in d['ids']+d['terminal']:
+        stamp(v)
+    diag,swap=average(p[0][0],p[1][1]),average(p[0][1],p[1][0])
+    gamma=add(diag,swap,-1.)
+    require(min(norm(diag),norm(swap))>1.e-17,'degenerate joint directions')
+    errors=[None,None,None]
+    if j:
+        require(d['ids']==j['lock_order'] and d['order']==j['order'],'input streams')
+        def discrepancy(x,y):
+            return math.dist(x,y)/max(norm(y),1.e-17)
+        errors=[discrepancy(d['b'],j['b']),
+                max(discrepancy(d['e'][i],j['draws'][i]['e']) for i in (0,1)),
+                max(discrepancy(p[i][i],j['draws'][i]['q']) for i in (0,1))]
+    return dict(joint_norm=d['r']*norm(gamma),joint_ratio=norm(gamma)/norm(diag),
+                joint_cos=dot(unit(diag),unit(swap)),replay=d['replay'],
+                error_b=errors[0],error_e=errors[1],error_diag=errors[2])
+
+
 def crossed(cpu,folder,out):
     rows=[]
     index=[]
@@ -61,12 +87,29 @@ def crossed(cpu,folder,out):
         keys=('arm','seed','state','init','order','torch','r','alpha')
         reason='absent' if k not in cpu else ','.join(a for a in keys if d[a]!=cpu[k][a])
         index.append(dict(arm=k[0],seed=k[1],file=path.name,sha256=sha,
-                          matched=int(not reason),unmatched=reason,init=d['init'],state=d['state']))
+                          matched=int(not reason),unmatched=reason,init=d['init'],state=d['state'],
+                          **local_pair(d,cpu.get(k))))
         if not reason:
             rows.append(dict(**cross_row(d,cpu[k]),sha256=sha))
     rows.sort(key=lambda row:PANEL.index((row['arm'],row['seed'])))
     dump(out/'cross-sources.csv',index)
     dump(out/'cross.csv',rows)
+    if index:
+        lines=['# 同一作业内的交叉反传','',
+               '每个作业内交换终端梯度。下表只比较该作业内原配对和交换配对的向量。'
+               '这里的长度和余弦可由作业独立算出，没有使用另一作业的未来打分。'
+               '长度为干预半径乘两种平均向量之差的范数，放大 10⁶ 倍。它没有正负方向，不能当作损失降低。'
+               '相对长度为该差的范数除以原配对平均向量的范数。','',
+               '|组别|起点|长度|相对长度|原配对与交换的余弦|与主作业对角反传最大相对误差|配对情况|',
+               '|---|---:|---:|---:|---:|---:|---|']
+        for v in index:
+            err=f"{v['error_diag']:.3g}" if v['error_diag'] is not None else '缺主作业'
+            lines.append(f"|{v['arm']}|{v['seed']}|{v['joint_norm']*1e6:.3f}|{v['joint_ratio']:.4f}|"
+                         f"{v['joint_cos']:.7f}|{err}|{v['unmatched'] or '一致'}|")
+        lines+=['','[完整数据与 SHA-256](cross-sources.csv)。state 表示第 33 步的参数摘要，r 表示半径，'
+                'absent 表示主作业缺失。存在差异的行只能作本作业内的无符号检查，未用于跨作业的有符号收益。'
+                '同一运行器标签并不保证逐位一致，保存的摘要不足以确证具体成因。']
+        (out/'local.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     if not rows:
         return rows
     text=['# 交换终端梯度的补充检查','',

@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 import math
 import tempfile
-from phase4 import audit, compare, frequency, identity, stats, transfer, figure, more
+from phase4 import audit, compare, frequency, identity, stats, transfer, figure, more, predict
 
 ROOT=Path(__file__).resolve().parent
 TOLERANCE=1.e-9
@@ -21,6 +21,7 @@ def tests():
     frequency.tests()
     transfer.tests()
     more.tests()
+    predict.tests()
     assert stats.TAU==audit.TAU
     assert len(audit.PANEL)==16 and set(audit.PANEL)==set(identity.PANEL)
 
@@ -63,6 +64,7 @@ def panel(source,out,partial=False):
     orth=bykey(identity.process(source,out,partial=partial))
     symmetry=bykey(transfer.process(jobs,out))
     frequency.process(rows,out)
+    predict.work(jobs,out)
     if len(rows)==16:
         figure.evidence(rows,out)
         figure.losses(list(symmetry.values()),out)
