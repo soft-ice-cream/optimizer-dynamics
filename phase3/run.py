@@ -5,7 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
-from time import perf_counter as clock
+from time import perf_counter
 
 import torch
 import torch.nn.functional as F
@@ -110,7 +110,11 @@ class Tiny(torch.nn.Module):
         return self.head(x)
 
 
-def run(seed, arm, smoke=False, time_batches=None):
+def run(seed, arm, smoke=False, time_batches=None, device='cpu', target=None, cpu_batch=None):
+    def clock():
+        if device == 'cuda':
+            torch.cuda.synchronize()
+        return perf_counter()
     start = clock()
     torch.manual_seed(seed)
     if smoke:
@@ -119,10 +123,19 @@ def run(seed, arm, smoke=False, time_batches=None):
         net = Tiny()
     else:
         os.environ.setdefault('CIFAR_HOME', './data')
-        CIFAR10(os.environ['CIFAR_HOME'], train=True, download=True)
-        batch, _, _ = model.data()
+        if cpu_batch is None:
+            CIFAR10(os.environ['CIFAR_HOME'], train=True, download=True)
+            batch, _, _ = model.data()
+        else:
+            batch = cpu_batch
         net = model.ViT()
     init = hashlib.sha256(flat(net.parameters()).numpy().tobytes()).hexdigest()
+    if device == 'cuda':
+        # Keep initialization, permutation, crops and flips on the original CPU RNG stream.
+        build = batch
+        def batch(idx, gen):
+            return tuple(v.to(device) for v in build(idx, gen))
+        net.to(device)
     opt = (torch.optim.RAdam(groups(net), lr=.001, betas=(.9, .999), foreach=False,
                              decoupled_weight_decay=True) if arm == 'R' else
            torch.optim.AdamW(groups(net), lr=.001, betas=(.9, .999), foreach=False))
@@ -165,7 +178,7 @@ def run(seed, arm, smoke=False, time_batches=None):
     assert w.min() > 0, 'zero block, do not silently drop a seed'
     e = torch.cat([y/l for l, y in zip(w, d.split(lens), strict=True)])
     def project(v):
-        return torch.stack([u@h for u, h in zip(e.split(lens), v.double().split(lens), strict=True)])
+        return torch.stack([u@h for u, h in zip(e.split(lens), v.double().split(lens), strict=True)]).cpu()
 
     a, tvec = project(g0), project(c)
     print(arm, seed, 'prefix', round(clock()-start, 1), flush=True)
@@ -174,12 +187,13 @@ def run(seed, arm, smoke=False, time_batches=None):
     A = [batch(i, gen) for i in ids[63:65]]
     # B is never used until x is locked. Pre-generate once to fix the augmentation stream.
     Bprobe = [batch(i, gen) for i in ids[65:70]]
-    out = dict(seed=seed, arm=arm, init=init, order=hashlib.sha256(order.numpy().tobytes()).hexdigest(),
+    out = dict(seed=seed, arm=arm, backend=device, init=init, order=hashlib.sha256(order.numpy().tobytes()).hexdigest(),
                torch=str(torch.__version__), threads=torch.get_num_threads(), n=sum(sizes),
                w=w.tolist(), a=a.tolist(), t=tvec.tolist(), c2=float(c@c), eval={})
     def save():
         if not smoke:
-            Path(f'choose-{arm}-{seed}.json').write_text(json.dumps(out, allow_nan=False)+'\n')
+            file = Path(target) if target else Path(f'choose-{arm}-{seed}.json')
+            file.write_text(json.dumps(out, allow_nan=False)+'\n', encoding='utf-8', newline='\n')
 
     def reset33():
         restore(net, opt, s33)
@@ -244,6 +258,7 @@ def run(seed, arm, smoke=False, time_batches=None):
         elapsed = cost
     scores = dict(full=full, external=external, end=end, now=now, pool=pool, time=acc/n,
                   random=torch.randn(14, generator=torch.Generator().manual_seed(900000+seed), dtype=w.dtype))
+    w = w.cpu()
     alpha, x, norms = choose(w, a, tvec, scores)
     out.update(alpha=alpha, b={k: v.tolist() for k, v in scores.items()}, norms=norms,
                x={k: v.tolist() for k, v in x.items()}, time_batches=n,
@@ -255,7 +270,7 @@ def run(seed, arm, smoke=False, time_batches=None):
     out['cross'] = {k: {} for k in ['VA', 'VB', 'RA', 'RB']}
     for key in ('base', 'full', 'minus', 'now', 'pool', 'time', 'end', 'external', 'random', 'poolminus'):
         reset33()
-        offset = e*torch.repeat_interleave(x[key]-w, torch.tensor(lens))
+        offset = e*torch.repeat_interleave(x[key]-w, torch.tensor(lens)).to(device)
         actual = (q.double()+offset).float()
         write(actual)
         shift = actual.double()-q.double()
@@ -282,7 +297,7 @@ def run(seed, arm, smoke=False, time_batches=None):
     for key in ('base', 'full', 'minus'):
         reset33()
         if key != 'base':
-            write((q.double()+e*torch.repeat_interleave(x[key]-w, torch.tensor(lens))).float())
+            write((q.double()+e*torch.repeat_interleave(x[key]-w, torch.tensor(lens)).to(device)).float())
         advance(virtual)
         out['cross']['VA'][key] = evaluate(net, A)[0]
         out['cross']['VB'][key] = evaluate(net, Bprobe)[0]

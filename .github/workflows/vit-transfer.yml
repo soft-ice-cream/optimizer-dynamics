@@ -1,11 +1,6 @@
 name: ViT constrained direction transfer
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'phase3/run.py'
-      - '.github/workflows/vit-transfer.yml'
 permissions:
   contents: read
 jobs:
