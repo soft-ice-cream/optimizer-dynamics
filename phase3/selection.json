@@ -1,5 +1,5 @@
 {
   "primary": "cuda",
   "cuda": 18,
-  "cpu": 12
+  "cpu": 14
 }

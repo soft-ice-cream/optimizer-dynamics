@@ -36,7 +36,90 @@ $$
 
 **本轮不能直接拿 VA 和 RB 代入上式。** 静态 pool 已用过 V、A，与第一条导数共享数据。两组来自同一无放回排列的互斥部分，并非独立重抽。A 和 B 的大小也不同，且后验真实终点的直接投影没有单独保存。使用同一组 CPU 和 CUDA 的重复运行也没有产生新的随机后缀。
 
-## 3　怎样防止主线跑偏
+## 3　预先判断一次选向有没有足够的收益空间
+
+即使能从无限多次独立预演中精确得到条件均值 $\mu$，也要判断它比当前静态法好多少。以下仍固定同一起点的信息 $\mathcal I$、静态单位方向 $s$ 和半径 $r\ge 0$。在可行切空间的整球都可用时，方向选择的最大条件一阶余量为
+
+$$
+U=r(\|\mu\|-s^\top\mu).
+$$
+
+这个量与先知道未来、逐条历史选择最好方向的余量不同。由 Jensen 不等式，$U\le r(\mathbb E[\|q\|\mid\mathcal I]-s^\top\mu)$。真实决策只能使用前者对应的信息。判别是否值得花资源时，可以先给定具有实际意义的损失改善量 $\tau>0$。对同一起点的两次条件独立重抽，构造
+
+$$
+D_\tau=r^2 q_1^\top K q_2-r\tau s^\top(q_1+q_2)-\tau^2.
+$$
+
+展开平方差就得到
+
+$$
+\begin{aligned}
+\mathbb E[D_\tau\mid\mathcal I]
+&=r^2\|\mu\|^2-(rs^\top\mu+\tau)^2\\
+&=(U-\tau)(r\|\mu\|+rs^\top\mu+\tau).
+\end{aligned}
+$$
+
+最后一个因子至少为 $\tau$，所以**条件期望的符号恰好判别该起点的理想一阶余量是否超出目标**。无需对一条含噪的向量直接求范数。$\tau>0$ 不能省去。例如 $\mu=-s$ 且 $r>0$ 时，正交部分为零，但反转符号可以得到 $2r$。若非负限制排除部分方向且静态候选可行，$U$ 只是上界。条件期望非正仍能排除严格超标，正值则不保证可行方向足够好。
+
+这里有两个统计限制。
+
+1. 单对样本给出的是无偏估计，其符号可能与期望相反。需要同前史内的独立重复和不确定性分析。若使用所有两两组合，要按共享轨迹的相关性计算误差。
+2. 跨起点直接平均 $D_\tau$ 隐含权重 $r\|\mu\|+rs^\top\mu+\tau$。例如 $r=\tau=1$、$s=e_1$，九成起点 $\mu=0$，一成起点 $\mu=4e_2$，等权平均余量只有 0.4，平均判别量却是 0.6。若目标为跨起点等权平均余量，可先用 Cauchy–Schwarz 给出总体上界
+
+$$
+\mathbb E U\le \sqrt{\mathbb E[r^2 q_1^\top q_2]}-
+\mathbb E[r s^\top(q_1+q_2)/2].
+$$
+
+根号内的总体期望等于 $\mathbb E[r^2\|\mu\|^2]$，要求二阶矩有限。用有限数据估出的根号内数值可能为负，直接开方或截零都无法给出可靠的置信上界。应对第一项的平方给出上置信限，对减去的项给出下置信限，控制联合覆盖率。上界偏大时只说明无法排除，不能当成收益证据。
+
+以上判别只依赖条件独立、投影几何和一阶响应。它尚未利用随机平均特有的结构，也没有用本轮数据事后选择 $\tau$。即便确认有空间，仍需第 2 节区分传播与终点效应，并用新样本检验真实有限步的决策效果。
+
+### 同一起点抽几条未来才算有用
+
+取 $n\ge2$ 条条件独立同分布的未来，令 $\bar D_\tau$ 为所有无序对的平均判别量。设 $\Sigma=\operatorname{Cov}(q\mid\mathcal I)$、$\xi_i=q_i-\mu$、$h=r^2 K\mu-r\tau s$。直接中心化有
+
+$$
+D_\tau(i,j)-\mathbb E[D_\tau\mid\mathcal I]
+=h^\top(\xi_i+\xi_j)+r^2\xi_i^\top K\xi_j .
+$$
+
+每个线性项在 $n-1$ 对里出现。不同无序对的双线性项即使共享一个下标也互不相关，因为另一个中心化向量条件均值为零。双线性与线性项同样正交，因此
+
+$$
+\operatorname{Var}(\bar D_\tau\mid\mathcal I)=
+\frac{4h^\top\Sigma h}{n}+
+\frac{2r^4\operatorname{tr}(K\Sigma K\Sigma)}{n(n-1)} .
+$$
+
+这给出重复预演的样本量依据。一般情形下，配对数近似平方增长，估计方差仍按 $1/n$ 衰减。若所有重抽都共用一个随机后缀，只更换读出，均值还可能多出 $r^2\operatorname{tr}(K\operatorname{Cov}(q_2,q_1\mid\mathcal I))$。后一种设计没有在同一个条件分布上完成独立重抽。
+
+下面的标准库算例穷举至多 $3^5$ 种有序抽法，以有理数核对均值和方差，使用 $K=\operatorname{diag}(0,1)$。这只检查数学恒等式。
+
+```python
+from fractions import Fraction as F
+from itertools import combinations, product
+
+points = [(-1, 2), (3, -2), (1, 3)]
+r, tau = F(1, 2), F(1, 5)
+mean = lambda a: sum(a, F(0)) / len(a)
+x, y = [mean(a) for a in zip(*points)]
+v = mean([(b-y)**2 for a,b in points])
+z = mean([(-r*tau*(a-x) + r*r*y*(b-y))**2 for a,b in points])
+d = r*r*y*y - 2*r*tau*x - tau*tau
+for n in range(2, 6):
+    draws = [
+        mean([r*r*b*e - r*tau*(a+c) - tau*tau
+              for (a,b),(c,e) in combinations(seq, 2)])
+        for seq in product(points, repeat=n)
+    ]
+    assert mean(draws) == d
+    assert mean([(t-d)**2 for t in draws]) == 4*z/n + 2*r**4*v*v/(n*(n-1))
+print("ok")
+```
+
+## 4　怎样防止主线跑偏
 
 若要再做一次机理鉴别，只预先确定一个静态方向、一种独立重抽协议和上述有符号传播项。用未参与本轮判断的新起点，并报告达到实际价值所需的最小效应与不确定性。结果不精确时保留未决。若可排除有实用价值的正效应，就不继续沿该修正开发方法。若存在稳定的正效应，再检验独立有限转角和算力成本。
 
