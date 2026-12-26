@@ -1,0 +1,33 @@
+{
+  "backend": "cuda",
+  "coeffs": {
+    "R": {
+      "34": 1.0,
+      "38": 1.4656224035167198,
+      "48": 0.21825562486762673
+    },
+    "W": {
+      "34": 1.0,
+      "38": 0.7080944895604204,
+      "48": 0.06793333189262944
+    }
+  },
+  "sources": {
+    "memory-R-7101.json": "30e14b3f6fdfab724524ed4261c24c3d9ee0ee87c982f239959e339a792b76af",
+    "memory-R-7102.json": "9216236ccfb8e60f05a8002bb3ffef0159139ee6f17d1b9454492a3861a049bf",
+    "memory-R-7103.json": "29a79cf0ce8a9e1ca916c1b12f66e611ee06eeac470514431a640dd2d7640ffe",
+    "memory-R-7104.json": "54262e50b0cb9c82918300820ad87fd05ab494937377696aa751f0ead968db58",
+    "memory-R-7105.json": "6eab0040b33865792be2b22fe6929593432bc88dd7ee7e3bad510c3836200fb0",
+    "memory-R-7106.json": "55bb14ca61bf8af036e109861b4db03979cf2af15ef448c378662c9161faa6af",
+    "memory-R-7107.json": "ec525413c0b5a4a03c8856bd2bd39c179dfab125c6c532ca2365198bcdfb54b0",
+    "memory-R-7108.json": "fe0e1233f9d10a9d6eed53e03280b0b3d1d2c3ce6d9fa1e0532f39950d42fe3f",
+    "memory-W-7101.json": "9d2326453ce0c69667a7fcceb9d6530dba5825baf637711a671b34f3fc4c3ecd",
+    "memory-W-7102.json": "2d1c6937441238dca2c107ee1eccf2ea56d3c4d9f5378e4722d8fe048cc089d6",
+    "memory-W-7103.json": "8b4672f8582ec86a266a7c0131b251a55cde8c3836a0591bb69cad79e25c4e23",
+    "memory-W-7104.json": "c14b6ab961f5762be5e9e0f93bf960b42abc768b2849aee5ec71ad2ae8789269",
+    "memory-W-7105.json": "3f3a0614329d68aa89842fd8b19e5eb140a938561a822b562527094b64b96d15",
+    "memory-W-7106.json": "2c6b506a8e07e69ea601664cd11327306a0657da349ac3ba7016b7585a4e0cc6",
+    "memory-W-7107.json": "0305989c7550cde61aebbe0a315d3c5c7e0dc5a61a987d4b5b570ca3f314352f",
+    "memory-W-7108.json": "8fade28e6aa6b4f4579aedbae5c052b72c6e821824c622195760e0ecae3d35f2"
+  }
+}
