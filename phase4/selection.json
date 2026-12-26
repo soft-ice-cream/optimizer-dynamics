@@ -1,9 +1,9 @@
 {
-  "primary": null,
-  "cuda": 12,
-  "cpu": 11,
+  "primary": "cpu",
+  "cuda": 14,
+  "cpu": 16,
   "cross": 8,
   "matched": 1,
-  "extra": 2,
-  "six": 2
+  "extra": 4,
+  "six": 3
 }

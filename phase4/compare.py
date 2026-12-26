@@ -162,7 +162,7 @@ def across(cpu,cuda,out):
     lines=['# 两个平台的数值检查','',
            f"可按初始化编号和优化器核对的文件共 {len(rows)} 对。索引排列、每次重抽的训练与读出集合和增强生成器状态均已核对。"
            f"初值哈希相同 {sum(v['init_match'] for v in rows)} 对，第 33 步参数哈希相同 {sum(v['state_match'] for v in rows)} 对。"
-           f"完整方向在相应块系数上的最小余弦为 {min(v['full_cos'] for v in rows):.8f}。"
+           f"完整方向在相应块系数上的最小余弦为 {min(v['full_cos'] for v in rows):.12f}。"
            '复用种子不能增加独立样本量。GPU 与 CPU 代码可能因初值舍入、浮点运算次序等细节发生分歧。','',
            '|指标|符号相同|最大绝对偏差（原始单位）|符号不一致|','|---|---:|---:|---|']
     for ck in rows[0]:

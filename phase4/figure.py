@@ -50,7 +50,7 @@ def evidence(rows,out):
     txt(34,45,title,29,DARK,650,'start')
     txt(34,78,'第 33 步选择方向，第 48 步评价。每行同一个起点，1、2 用于预演，3、4 用于评价。',18,MUTED,400,'start')
     # First block shows signed estimates, second shows actual CE differences.
-    cols=[('Z','Z',1e10),('J12','J 预演',1e6),('J34','J 评价',1e6),('J','J 六对',1e6),
+    cols=[('Z','Z',1e12),('J12','J 预演',1e6),('J34','J 评价',1e6),('J','J 六对',1e6),
           ('diff_full_ref','固定静态',1e6),('diff_full_pool','同样本',1e6),('diff_full_all','全部静态',1e6),
           ('diff_full_end','只看终点',1e6),('diff_full_base','原步',1e6),('diff_corr_all','修正法',1e6)]
     xx=[183,282,381,480,603,702,801,900,999,1116]
@@ -81,7 +81,7 @@ def evidence(rows,out):
         for x,(k,_,_) in zip(xx,cols,strict=True):
             txt(x,y,str(sum(v[k]>0 for v in group))+'/8',16,DARK,600)
     doc.rect(34,947,1132,1,'#cfdce5',0)
-    txt(34,976,'Z 以 10⁻¹⁰ 为单位，其他列以 10⁻⁶ 为单位。蓝色只表示估计为正，不能单独判定改进。',16,MUTED,400,'start')
+    txt(34,976,'Z 的单位是 10^(-12) nats^2，其他列的单位是 10^(-6) nats。蓝色只表示估计为正，不能单独判定改进。',16,MUTED,400,'start')
     txt(34,1004,'绿色正值表示候选降低交叉熵，橙色负值表示候选升高交叉熵。修正法列为全部静态损失减修正法损失。',16,MUTED,400,'start')
     txt(34,1032,'AdamW 使用线性预热。六对只用于估计一个起点上的均值，不能充当六个独立起点。',16,MUTED,400,'start')
     doc.save(out/'evidence.svg')
@@ -92,7 +92,7 @@ def losses(rows,out):
     D=Drawing(1140,758,title,'按三种配对的对称一阶诊断。蓝点是预演内优势，方块是相同方向转到另一组未来时的收益。')
     txt=D.text
     txt(32,46,title,28,DARK,650,'start')
-    txt(32,78,'相对各个对照的平均一阶交叉熵改善，单位 10⁻⁶ nats/图。每个起点的三种分组等权平均。',17,MUTED,400,'start')
+    txt(32,78,'相对各个对照的平均一阶交叉熵改善，单位 10^(-6) nats/图。每个起点的三种分组等权平均。',17,MUTED,400,'start')
     D.circle(43,112,6,BLUE)
     txt(60,118,'在选向的两条轨迹上评价',16,BLUE,500,'start')
     D.rect(338,106,12,12,GREEN,1)
