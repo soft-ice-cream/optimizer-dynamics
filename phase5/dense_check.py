@@ -82,8 +82,8 @@ def geometry(job):
     check_psd(residual, tol, "image-dependent Gram")
 
 
-def check_record(job, arm, seed):
-    require((job["arm"], job["seed"], job["backend"]) == (arm, seed, "cpu"), "wrong identity")
+def check_record(job, arm, seed, platform="cpu"):
+    require((job["arm"], job["seed"], job["backend"]) == (arm, seed, platform), "wrong identity")
     require(type(job["seed"]) is int and job["smoke"] is False and job["n"] == 5362762,
             "expected the full ViT")
     vector([job["total"]], 1)
@@ -100,14 +100,14 @@ def check_record(job, arm, seed):
     geometry(job)
 
 
-def records(directory=ROOT):
+def records(directory=ROOT, platform="cpu"):
     jobs, shared = {}, {}
     for path in sorted(Path(directory).glob("conditional-*.json")):
         require(path.name in FILES, f"unexpected file {path.name}")
         arm, seed = FILES[path.name]
         try:
             job = json.loads(path.read_bytes(), object_pairs_hook=unique_object)
-            check_record(job, arm, seed)
+            check_record(job, arm, seed, platform)
             marks = [job[k] for k in ("init", *MARKS)]
             require(shared.setdefault(seed, marks) == marks, "arms disagree on initialization or draws")
         except (KeyError, ValueError, TypeError, ArithmeticError) as err:
@@ -166,9 +166,9 @@ def redraw(seed):
                 read=draw(read, 200, k+5)[1])
 
 
-def verify(directory=ROOT, native=None):
-    require(native in (None, "cpu"), "unsupported runtime")
-    jobs = records(directory)
+def verify(directory=ROOT, native=None, platform="cpu"):
+    require(platform in ("cpu","cuda") and native in (None, platform), "unsupported runtime")
+    jobs = records(directory, platform)
     starts = sorted({seed for _, seed in jobs})
     files = len(jobs)
     result = dict(files=files, expected=len(FILES), complete=files == len(FILES),
@@ -177,7 +177,7 @@ def verify(directory=ROOT, native=None):
                   distinct_starts=len(starts), paired_starts=files-len(starts),
                   gram_matrices=files, class_means=28*files, ce_differences=28*files,
                   native=native, exact_start_files=0, draw_pairs=0)
-    if native == "cpu" and jobs:
+    if native is not None and jobs:
         import torch
         torch.use_deterministic_algorithms(True)
         torch.set_num_threads(2)
@@ -198,11 +198,12 @@ def verify(directory=ROOT, native=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--native", choices=["cpu"])
+    mode.add_argument("--native", choices=["cpu","cuda"])
+    parser.add_argument("--platform", choices=["cpu","cuda"], default="cpu")
     mode.add_argument("--records-only", action="store_true")
     parser.add_argument("--data", type=Path, default=ROOT)
     args = parser.parse_args()
-    print(json.dumps(verify(args.data, args.native), sort_keys=True))
+    print(json.dumps(verify(args.data, args.native, args.platform), sort_keys=True))
 
 
 if __name__ == "__main__":

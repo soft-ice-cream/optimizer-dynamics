@@ -7,7 +7,7 @@ python -B -m phase5.dense_check --records-only
 python -B -m phase5.dense_check --native cpu
 ~~~
 
-第一行仅用 Python 标准库。第二行在[采集作业](vit-memory-profile.yml)相同的 Linux CPU 环境中运行，额外核对初始网络和抽样。可用 `--data DIR` 指定另一份存档。
+第一行仅用 Python 标准库。第二行在[采集作业](../.github/workflows/vit-memory-profile.yml)相同的 Linux CPU 环境中运行，额外核对初始网络和抽样。可用 `--data DIR` 指定另一份存档。
 
 `files` 是实际检查的文件数，`missing` 给出未到的组合。仅当 W、R 两臂的 7401 至 7408 都已收到时，`complete` 才为真。收齐后有 16 份记录、8 个独立起点、16 幅 Gram 矩阵和 448 行观测。每份有 6 对抽样摘要，因此完整 CPU 重建时 `draw_pairs` 为 96，`exact_start_files` 为 16。仅核对记录时这两项为零。
 

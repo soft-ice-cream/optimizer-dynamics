@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import (crosscheck, dense_check, figure, intervention, predict,
+from . import (crosscheck, dense_check, figure, geometry, intervention, mechanical, predict,
                recurrence, redraw, response, statistical)
 
 HERE = Path(__file__).resolve().parent
@@ -17,7 +17,15 @@ DIRECTORIES = ('results','replication','diagnostic')
 def inventory(root):
     panels,counts=redraw.records(root)
     dense=dense_check.verify(root/'dense')
-    return {name:len(records) for name,records in panels.items()} | {'dense':dense['files']}
+    counts={name:len(records) for name,records in panels.items()} | {'dense':dense['files']}
+    if any((root/'dense_cuda').glob('conditional-*.json')):
+        backup=dense_check.verify(root/'dense_cuda',platform='cuda')
+        counts['dense_cuda']=backup['files']
+        p=dense_check.records(root/'dense')
+        q=dense_check.records(root/'dense_cuda','cuda')
+        for key in p.keys() & q.keys():
+            assert all(p[key][k]==q[key][k] for k in dense_check.MARKS),key
+    return counts
 
 
 def suite():
@@ -25,6 +33,8 @@ def suite():
     statistical.tests()
     response.tests()
     recurrence.tests()
+    mechanical.tests()
+    geometry.tests()
 
 
 def generate(root,dest,meta):
@@ -43,18 +53,25 @@ def generate(root,dest,meta):
         if counts[dev]==32:
             assert (root/f'kernel-{dev}.json').exists()
         results[dev]=crosscheck.panel(root/dev,out,incomplete_dev)
-        figure.function_panel(results[dev],out)
-        figure.loss_panel(results[dev],out)
+        if not incomplete:
+            figure.function_panel(results[dev],out)
+            figure.loss_panel(results[dev],out)
     other=dest/'diagnostic'
     other.mkdir(exist_ok=True,parents=True)
     if len(results)==2 and results['cpu'].keys() & results['cuda'].keys():
         crosscheck.hardware(results,other)
     if counts['state']:
         intervention.analyze(root/'state',other,counts['state']!=16)
-    if counts['dense']:
-        a=response.analyze(root/'dense',other,counts['dense']!=16)
-        figure.profile(a,other)
-        b=recurrence.analyze(root/'dense',other,counts['dense']!=16)
+    profile='dense_cuda' if counts['dense']<16 and counts.get('dense_cuda')==16 else 'dense'
+    for src in ('dense','dense_cuda'):
+        if not counts.get(src): continue
+        folder=other if src==profile else dest/'replication'
+        a=response.analyze(root/src,folder,counts[src]!=16)
+        if not incomplete:
+            figure.profile(a,folder)
+        b=recurrence.analyze(root/src,folder,counts[src]!=16)
+        mechanical.analyze(root/src,folder,counts[src]!=16)
+        geometry.analyze(root/src,folder,a)
         direct={(q['arm'],q['seed'],q['part'],q['step']):q for q in a if q['split']=='test'}
         for r in b:
             if r['step']=='all':

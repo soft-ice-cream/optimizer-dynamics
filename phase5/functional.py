@@ -35,7 +35,11 @@ def metrics(g, t):
         assert max(u*u-a*b, v*v-a*c, e*e-b*c) < 1e-11*scale**2
         det = a*(b*c-e*e)-u*(u*c-e*v)+v*(u*e-b*v)
         assert det >= -1e-10*scale**3
-        infos.append(dict(B=a/2, A=(b+c)/4, M=e/2, C=(u+v)/4))
+        # A conditional oracle may choose one scalar per *entire* probe bank.
+        # Both factors use this bank, but their future sequences are independent.
+        along=(u*v/a)/2 if a>0 else 0.
+        infos.append(dict(B=a/2, A=(b+c)/4, M=e/2, C=(u+v)/4,
+                          parallel=along,orthogonal=e/2-along))
     info = pair_mean(infos)
     B, A, M, C = (info[k] for k in ('B','A','M','C'))
     # For population mean CE, pair different D_j. Same D_j gives another target.
@@ -113,7 +117,9 @@ def evaluate(directory, model, dest, partial=False):
                         d=metrics(g,t)
                         H=2*k*d['C']-k*k*d['B']
                         one=2*d['C']-d['B']
-                        d.update(H=H, raw=one, gain_vs_raw=H-one, risk=d['M']-H)
+                        d.update(H=H, raw=one, gain_vs_raw=H-one, risk=d['M']-H,
+                                 coefficient_gap=d['parallel']-H)
+                        assert math.isclose(d['risk'],d['orthogonal']+d['coefficient_gap'],abs_tol=2e-14)
                         alt = d['M'] - 2*k*d['C'] + k*k*d['B']
                         assert math.isclose(alt,d['risk'],rel_tol=1.e-10,abs_tol=1.e-12)
                         detail.append(dict(**meta,i=g['i'],**d))
@@ -133,7 +139,8 @@ def evaluate(directory, model, dest, partial=False):
                 if not sub:
                     continue
                 table={}
-                for field in ('B','A','M','C','interaction','ce_cross','ce_same','H','raw','gain_vs_raw','risk'):
+                for field in ('B','A','M','C','interaction','ce_cross','ce_same','H','raw','gain_vs_raw','risk',
+                              'parallel','orthogonal','coefficient_gap'):
                     z=stats([r[field] for r in sub])
                     table[field]=z
                     summary.append(dict(arm=arm,split=split,step=t,metric=field,k=sub[0]['k'],**z))
@@ -144,6 +151,19 @@ def evaluate(directory, model, dest, partial=False):
                     return f"{z['mean']:+.5g} ({z['wins']}/{z['n']})"
                 doc.append(f"|{arm}|{'盲测' if split=='test' else '校准'}|{t}|{sub[0]['k']:.5f}|"+
                            '|'.join(show(k) for k in ('A','M','C','H','gain_vs_raw'))+'|')
+    doc.extend(['','## 追加的方向分解','',
+                '对每个固定读出组，沿初始变化方向投影再对不同后续取内积。'
+                '下表只用盲测起点。可重复响应 M 等于方向内与方向外之和。'
+                '即使知道该起点的条件均值和所有查询图像，单个倍率能利用的部分也只在原方向上。'
+                '最后一列是原方向上理想倍率与实际冻结倍率的估计收益差。每个估计都可能受抽样误差影响。','',
+                '|优化器|步|可重复 M|原方向内|原方向外|倍率差距|',
+                '|---|---:|---:|---:|---:|---:|'])
+    for arm in 'WR':
+        for t in (38,48):
+            test=[r for r in rows if r['arm']==arm and r['step']==t and r['split']=='test']
+            if test:
+                doc.append(f"|{arm}|{t}|"+'|'.join(f"{mean(x[k] for x in test):+.5g}"
+                           for k in ('M','parallel','orthogonal','coefficient_gap'))+'|')
     doc.extend(['','## 如何读这个结果','',
                 '第 34 步用来验证同图内积、时间下标和因子。此时 A、M、C 逐组相等。'
                 '第 38 步是辅助滞后，第 48 步用来判断这个次要问题。校准集上的收益含拟合偏差。'

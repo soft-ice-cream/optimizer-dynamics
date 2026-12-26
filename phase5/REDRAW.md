@@ -8,7 +8,7 @@ python -B -m phase5.redraw --native cpu
 python -B -m phase5.redraw --native cuda
 ~~~
 
-第一行只需 Python 3.12 或 3.13 标准库。后两行各自在相应的软件环境中运行，都先执行第一行的检查，再在 **CPU** 上重建抽样及 ViT 初始参数。`--native cpu` 用于 GitHub 的 Linux 环境，依赖版本见[校准工作流](vit-memory-fit.yml)。`--native cuda` 用于本机 Windows 的 CUDA 版 PyTorch 环境。本项目的 CUDA 作业先在 CPU 上初始化，再把网络移到显卡。重建初始化本身无需显卡。
+第一行只需 Python 3.12 或 3.13 标准库。后两行各自在相应的软件环境中运行，都先执行第一行的检查，再在 **CPU** 上重建抽样及 ViT 初始参数。`--native cpu` 用于 GitHub 的 Linux 环境，依赖版本见[校准工作流](../.github/workflows/vit-memory-fit.yml)。`--native cuda` 用于本机 Windows 的 CUDA 版 PyTorch 环境。本项目的 CUDA 作业先在 CPU 上初始化，再把网络移到显卡。重建初始化本身无需显卡。
 
 默认查找 `phase5/cpu`、`phase5/cuda`、`phase5/state` 和相应的 `phase5/model-cpu.json`、`phase5/model-cuda.json`。`--root DIR` 可指定另一份同结构的存档。缺少某些组合时只核对已有记录，不从另一平台补数。出现盲测文件时，必须同时有对应的预测模型。
 
