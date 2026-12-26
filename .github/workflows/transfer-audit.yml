@@ -1,0 +1,46 @@
+name: Verify ViT direction choices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase3/selection.json'
+      - 'phase3/example.py'
+      - 'phase3/feedback.py'
+      - 'phase3/verify.py'
+      - 'phase3/report.py'
+      - 'phase3/replicate.py'
+      - 'phase3/figure.py'
+      - 'phase3/cpu/*.json'
+      - 'phase3/cuda/*.json'
+      - '.github/workflows/transfer-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /train.py
+            /phase1/*.py
+            /phase2/*.py
+            /phase3/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recompute the tables using only the standard library
+        run: python -B -m phase3.verify --check
+      - name: Install PyTorch for the independent formula checks
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Differentiate both optimizers and verify the two stiffness examples
+        run: |
+          python -B -m phase3.check
+          python -B -m phase3.example
+          python -B -m phase3.feedback
