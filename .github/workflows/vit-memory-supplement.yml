@@ -1,0 +1,43 @@
+name: ViT optimizer history intervention
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'phase5/STATE.md'
+permissions:
+  contents: read
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seed: [7301, 7302, 7303, 7304, 7305, 7306, 7307, 7308]
+        arm: [W, R]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /train.py
+            /phase1/*.py
+            /phase2/*.py
+            /phase3/*.py
+            /phase5/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -B -u -m phase5.state --smoke --arm ${{ matrix.arm }} --seed ${{ matrix.seed }}
+      - run: python -B -u -m phase5.state --arm ${{ matrix.arm }} --seed ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.arm }}-${{ matrix.seed }}
+          path: state-${{ matrix.arm }}-${{ matrix.seed }}.json
+          if-no-files-found: error
+          retention-days: 3
