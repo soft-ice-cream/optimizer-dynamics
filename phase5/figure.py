@@ -102,7 +102,7 @@ def loss_panel(panel,path):
     def axis(v):
         return 550+v/step*89
     f=Drawing(1050,584,'第 48 步的损失预测在新起点上有没有改善？',
-              '每个点代表一个独立起点，两组先等权平均。正值表示交叉风险降低。单位为 10⁻⁶ × (nats / 图)²。')
+              '每个点代表一个独立起点，两组先等权平均。正值表示交叉风险降低。结果已乘 100 万，原单位是每图损失的平方。')
     f.text(30,108,'预测对照',15,GRAY)
     f.text(931,108,'均值',15,GRAY,400,'end')
     f.text(1004,108,'正值数',15,GRAY,400,'middle')
@@ -139,7 +139,7 @@ def profile(rows,path):
         assert denom>0
         return mean(x[y] for x in z)/denom
     keys=[('M',BLUE,'可重复响应 M / A',''),('H_bv',ORANGE,'用第 35 步预报','7 5'),
-          ('H_bv_cr',TEAL,'加入前一步的独立方向','')]
+          ('H_bv_cr',TEAL,'加入前一步的正交分量','')]
     ts=list(range(36,49))
     series={(a,k):[ratio(a,t,'shape',k) for t in ts] for a in 'WR' for k,_,_,_ in keys}
     lo=min(-.25,math.floor(min(min(s) for s in series.values())*4)/4)

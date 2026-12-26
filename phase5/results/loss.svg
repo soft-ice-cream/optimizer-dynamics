@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="584" viewBox="0 0 1050 584" role="img">
+<title>第 48 步的损失预测在新起点上有没有改善？</title><desc>每个点代表一个独立起点，两组先等权平均。正值表示交叉风险降低。结果已乘 100 万，原单位是每图损失的平方。</desc>
+<rect width="1050" height="584" x="0" y="0" fill="#ffffff"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-variant-numeric="tabular-nums">
+<text x="30.00" y="41.00" font-size="24" font-weight="650" fill="#17283d" text-anchor="start">第 48 步的损失预测在新起点上有没有改善？</text>
+<text x="30.00" y="72.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">每个点代表一个独立起点，两组先等权平均。正值表示交叉风险降低。结果已乘 100 万，原单位是每图损失的平方。</text>
+<text x="30.00" y="108.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">预测对照</text>
+<text x="931.00" y="108.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="end">均值</text>
+<text x="1004.00" y="108.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="middle">正值数</text>
+<line x1="283.00" y1="125.00" x2="283.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="283.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">-30</text>
+<line x1="372.00" y1="125.00" x2="372.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="372.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">-20</text>
+<line x1="461.00" y1="125.00" x2="461.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="461.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">-10</text>
+<line x1="550.00" y1="125.00" x2="550.00" y2="483.00" stroke="#17283d" stroke-width="1.2"/>
+<text x="550.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">0</text>
+<line x1="639.00" y1="125.00" x2="639.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="639.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">10</text>
+<line x1="728.00" y1="125.00" x2="728.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="728.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">20</text>
+<line x1="817.00" y1="125.00" x2="817.00" y2="483.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="817.00" y="510.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">30</text>
+<text x="30.00" y="158.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">即时特征相对零</text>
+<text x="217.00" y="158.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">W</text>
+<circle cx="530.74" cy="136.20" r="3.35" fill="#b0412d"/>
+<circle cx="552.24" cy="141.00" r="3.35" fill="#007568"/>
+<circle cx="535.55" cy="145.80" r="3.35" fill="#b0412d"/>
+<circle cx="410.69" cy="150.60" r="3.35" fill="#b0412d"/>
+<circle cx="602.75" cy="155.40" r="3.35" fill="#007568"/>
+<circle cx="562.41" cy="160.20" r="3.35" fill="#007568"/>
+<circle cx="556.65" cy="165.00" r="3.35" fill="#007568"/>
+<circle cx="588.34" cy="169.80" r="3.35" fill="#007568"/>
+<line x1="542.42" y1="134.00" x2="542.42" y2="172.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="158.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-0.852</text>
+<text x="1004.00" y="158.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">5/8</text>
+<text x="30.00" y="216.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">加入自由响应后相对零</text>
+<text x="217.00" y="216.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">W</text>
+<circle cx="490.05" cy="194.20" r="3.35" fill="#b0412d"/>
+<circle cx="531.91" cy="199.00" r="3.35" fill="#b0412d"/>
+<circle cx="546.19" cy="203.80" r="3.35" fill="#b0412d"/>
+<circle cx="434.98" cy="208.60" r="3.35" fill="#b0412d"/>
+<circle cx="603.33" cy="213.40" r="3.35" fill="#007568"/>
+<circle cx="546.75" cy="218.20" r="3.35" fill="#b0412d"/>
+<circle cx="553.06" cy="223.00" r="3.35" fill="#007568"/>
+<circle cx="590.59" cy="227.80" r="3.35" fill="#007568"/>
+<line x1="537.11" y1="192.00" x2="537.11" y2="230.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="216.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-1.45</text>
+<text x="1004.00" y="216.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">3/8</text>
+<text x="30.00" y="274.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">自由响应的额外改善</text>
+<text x="217.00" y="274.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">W</text>
+<circle cx="509.31" cy="252.20" r="3.35" fill="#b0412d"/>
+<circle cx="529.68" cy="257.00" r="3.35" fill="#b0412d"/>
+<circle cx="560.64" cy="261.80" r="3.35" fill="#007568"/>
+<circle cx="574.28" cy="266.60" r="3.35" fill="#007568"/>
+<circle cx="550.58" cy="271.40" r="3.35" fill="#007568"/>
+<circle cx="534.34" cy="276.20" r="3.35" fill="#b0412d"/>
+<circle cx="546.41" cy="281.00" r="3.35" fill="#b0412d"/>
+<circle cx="552.24" cy="285.80" r="3.35" fill="#007568"/>
+<line x1="544.69" y1="250.00" x2="544.69" y2="288.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="274.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-0.597</text>
+<text x="1004.00" y="274.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">4/8</text>
+<line x1="30.00" y1="312.00" x2="1020.00" y2="312.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="30.00" y="360.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">即时特征相对零</text>
+<text x="217.00" y="360.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">R</text>
+<circle cx="550.40" cy="338.20" r="3.35" fill="#007568"/>
+<circle cx="522.50" cy="343.00" r="3.35" fill="#b0412d"/>
+<circle cx="537.59" cy="347.80" r="3.35" fill="#b0412d"/>
+<circle cx="550.81" cy="352.60" r="3.35" fill="#007568"/>
+<circle cx="548.03" cy="357.40" r="3.35" fill="#b0412d"/>
+<circle cx="548.04" cy="362.20" r="3.35" fill="#b0412d"/>
+<circle cx="550.49" cy="367.00" r="3.35" fill="#007568"/>
+<circle cx="516.13" cy="371.80" r="3.35" fill="#b0412d"/>
+<line x1="540.50" y1="336.00" x2="540.50" y2="374.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="360.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-1.07</text>
+<text x="1004.00" y="360.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">3/8</text>
+<text x="30.00" y="418.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">加入自由响应后相对零</text>
+<text x="217.00" y="418.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">R</text>
+<circle cx="548.08" cy="396.20" r="3.35" fill="#b0412d"/>
+<circle cx="513.76" cy="401.00" r="3.35" fill="#b0412d"/>
+<circle cx="544.31" cy="405.80" r="3.35" fill="#b0412d"/>
+<circle cx="547.57" cy="410.60" r="3.35" fill="#b0412d"/>
+<circle cx="558.01" cy="415.40" r="3.35" fill="#007568"/>
+<circle cx="550.69" cy="420.20" r="3.35" fill="#007568"/>
+<circle cx="545.39" cy="425.00" r="3.35" fill="#b0412d"/>
+<circle cx="504.49" cy="429.80" r="3.35" fill="#b0412d"/>
+<line x1="539.04" y1="394.00" x2="539.04" y2="432.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="418.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-1.23</text>
+<text x="1004.00" y="418.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">2/8</text>
+<text x="30.00" y="476.00" font-size="15" font-weight="400" fill="#17283d" text-anchor="start">自由响应的额外改善</text>
+<text x="217.00" y="476.00" font-size="16" font-weight="600" fill="#52667e" text-anchor="start">R</text>
+<circle cx="547.68" cy="454.20" r="3.35" fill="#b0412d"/>
+<circle cx="541.26" cy="459.00" r="3.35" fill="#b0412d"/>
+<circle cx="556.72" cy="463.80" r="3.35" fill="#007568"/>
+<circle cx="546.75" cy="468.60" r="3.35" fill="#b0412d"/>
+<circle cx="559.98" cy="473.40" r="3.35" fill="#007568"/>
+<circle cx="552.64" cy="478.20" r="3.35" fill="#007568"/>
+<circle cx="544.90" cy="483.00" r="3.35" fill="#b0412d"/>
+<circle cx="538.35" cy="487.80" r="3.35" fill="#b0412d"/>
+<line x1="548.54" y1="452.00" x2="548.54" y2="490.00" stroke="#17283d" stroke-width="2.6"/>
+<text x="931.00" y="476.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-0.164</text>
+<text x="1004.00" y="476.00" font-size="16" font-weight="600" fill="#17283d" text-anchor="middle">3/8</text>
+<text x="30.00" y="545.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">深色短线表示 8 个起点的均值。每行由上至下依次是 7201 至 7208，W 为预热 AdamW，R 为 RAdam。</text>
+<text x="30.00" y="570.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">“额外改善”比较加入和未加入自由响应的预报。对每个起点，它等于前两行中第二行减去第一行。</text>
+</g></svg>

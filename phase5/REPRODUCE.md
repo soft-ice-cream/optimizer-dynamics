@@ -17,10 +17,11 @@
 python -B -m phase5.math_check --test
 python -B -m phase5.redraw --records-only
 python -B -m phase5.dense_check --records-only
+python -B -m phase5.dense_check --data phase5/dense_cuda --platform cuda --records-only
 python -B -m phase5.verify --check
 ~~~
 
-[selection.json](selection.json) 保存主设备、完整性标记和各组计数。[verify.py](verify.py) 的 --check 会额外运行预测、统计、两时刻与递推的合成反例。--write cpu 或 --write cuda 会改写汇总和选择记录，仅用于创建新的归档。禁止将局部面板改成主面板或事后更换好看的平台。预览时用 --provisional，不依据部分值判定通过。
+[selection.json](selection.json) 保存主设备、完整性标记和各组计数。[verify.py](verify.py) 的 --check 会额外运行预测、统计、噪声分解、两时刻、方向投影、递推与变号计数的合成反例。--write cpu 或 --write cuda 会改写汇总和选择记录，仅用于创建新的归档。禁止将局部面板改成主面板或事后更换好看的平台。预览时用 --provisional，不依据部分值判定通过。
 
 |文件夹或文件|内容|
 |---|---|
@@ -28,8 +29,8 @@ python -B -m phase5.verify --check
 |model-cpu.json 与 model-cuda.json|盲测使用的七个预测规则所需的数值与校准记录哈希|
 |kernel-cpu.json 与 kernel-cuda.json|次要函数检验的单系数与来源，仅从本平台校准样本估计|
 |state|两个参数快照和两份完整历史矩的四格交叉试验|
-|dense|共享第 35 批之后的逐时响应内积与逐类均值|
-|results 与 replication|主组与另一平台的损失、函数、逐起点及分组表|
+|dense 与 dense_cuda|共享第 35 批之后的逐时响应内积与逐类均值，分别来自 GitHub 与 [CUDA 备份](BACKUP.md)|
+|results 与 replication|主组与另一平台的损失、函数、逐起点及分组表。逐时分析未入主表的另一平台放入 replication|
 |diagnostic|设备差异、状态干预和逐时响应的补充结果|
 
 交叉熵的表格采用 nats/图。交叉风险与响应半平方分别使用损失平方或 logits 平方，Markdown 表中的缩放看各表说明。CSV 保留原单位。交叉量在有限样本中可为负，程序不作正部截断。若某个校准集合缺失，对应的时距或递推模型不能拟合。没有用另一平台的剩余记录补齐。

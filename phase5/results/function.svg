@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="523" viewBox="0 0 1050 523" role="img">
+<title>同一批次留下多少可重复的影响，提前能预测多少？</title><desc>独立盲测，每种优化器 8 个起点。以给定后续训练时的函数响应半平方 A 为单位，先平均再相除。</desc>
+<rect width="1050" height="523" x="0" y="0" fill="#ffffff"/>
+<g font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-variant-numeric="tabular-nums">
+<text x="30.00" y="41.00" font-size="24" font-weight="650" fill="#17283d" text-anchor="start">同一批次留下多少可重复的影响，提前能预测多少？</text>
+<text x="30.00" y="72.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">独立盲测，每种优化器 8 个起点。以给定后续训练时的函数响应半平方 A 为单位，先平均再相除。</text>
+<rect x="32.00" y="98.00" width="20.00" height="11.00" fill="#18639b"/>
+<text x="62.00" y="109.00" font-size="15" font-weight="600" fill="#18639b" text-anchor="start">换一段后续仍保留的响应 M / A</text>
+<rect x="365.00" y="98.00" width="20.00" height="11.00" fill="#007568"/>
+<text x="395.00" y="109.00" font-size="15" font-weight="600" fill="#007568" text-anchor="start">用第 34 步输出差预测的改善 H / A</text>
+<text x="978.00" y="109.00" font-size="14" font-weight="500" fill="#52667e" text-anchor="middle">预测优于零</text>
+<line x1="210.00" y1="134.00" x2="210.00" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="210.00" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">-20%</text>
+<line x1="299.17" y1="134.00" x2="299.17" y2="418.00" stroke="#17283d" stroke-width="1.1"/>
+<text x="299.17" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">0%</text>
+<line x1="388.33" y1="134.00" x2="388.33" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="388.33" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">20%</text>
+<line x1="477.50" y1="134.00" x2="477.50" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="477.50" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">40%</text>
+<line x1="566.67" y1="134.00" x2="566.67" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="566.67" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">60%</text>
+<line x1="655.83" y1="134.00" x2="655.83" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="655.83" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">80%</text>
+<line x1="745.00" y1="134.00" x2="745.00" y2="418.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="745.00" y="445.00" font-size="14" font-weight="400" fill="#52667e" text-anchor="middle">100%</text>
+<text x="30.00" y="166.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">38 步</text>
+<text x="97.00" y="166.00" font-size="15" font-weight="600" fill="#17283d" text-anchor="start">预热 AdamW</text>
+<rect x="299.17" y="143.00" width="434.37" height="14.00" fill="#18639b"/>
+<text x="860.00" y="156.00" font-size="16" font-weight="600" fill="#18639b" text-anchor="end">+97.4%</text>
+<rect x="299.17" y="165.00" width="138.19" height="14.00" fill="#007568"/>
+<text x="860.00" y="178.00" font-size="16" font-weight="600" fill="#007568" text-anchor="end">+31.0%</text>
+<text x="978.00" y="167.00" font-size="18" font-weight="600" fill="#17283d" text-anchor="middle">8/8</text>
+<text x="30.00" y="236.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">38 步</text>
+<text x="97.00" y="236.00" font-size="15" font-weight="600" fill="#17283d" text-anchor="start">RAdam</text>
+<rect x="299.17" y="213.00" width="441.27" height="14.00" fill="#18639b"/>
+<text x="860.00" y="226.00" font-size="16" font-weight="600" fill="#18639b" text-anchor="end">+99.0%</text>
+<rect x="299.17" y="235.00" width="285.18" height="14.00" fill="#007568"/>
+<text x="860.00" y="248.00" font-size="16" font-weight="600" fill="#007568" text-anchor="end">+64.0%</text>
+<text x="978.00" y="237.00" font-size="18" font-weight="600" fill="#17283d" text-anchor="middle">8/8</text>
+<line x1="30.00" y1="272.00" x2="1020.00" y2="272.00" stroke="#dae3ea" stroke-width="1"/>
+<text x="30.00" y="334.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">48 步</text>
+<text x="97.00" y="334.00" font-size="15" font-weight="600" fill="#17283d" text-anchor="start">预热 AdamW</text>
+<rect x="299.17" y="311.00" width="331.22" height="14.00" fill="#18639b"/>
+<text x="860.00" y="324.00" font-size="16" font-weight="600" fill="#18639b" text-anchor="end">+74.3%</text>
+<rect x="299.17" y="333.00" width="5.00" height="14.00" fill="#007568"/>
+<text x="860.00" y="346.00" font-size="16" font-weight="600" fill="#007568" text-anchor="end">+1.1%</text>
+<text x="978.00" y="335.00" font-size="18" font-weight="600" fill="#17283d" text-anchor="middle">5/8</text>
+<text x="30.00" y="404.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">48 步</text>
+<text x="97.00" y="404.00" font-size="15" font-weight="600" fill="#17283d" text-anchor="start">RAdam</text>
+<rect x="299.17" y="381.00" width="364.91" height="14.00" fill="#18639b"/>
+<text x="860.00" y="394.00" font-size="16" font-weight="600" fill="#18639b" text-anchor="end">+81.8%</text>
+<rect x="293.07" y="403.00" width="6.10" height="14.00" fill="#b0412d"/>
+<text x="860.00" y="416.00" font-size="16" font-weight="600" fill="#b0412d" text-anchor="end">-1.4%</text>
+<text x="978.00" y="405.00" font-size="18" font-weight="600" fill="#17283d" text-anchor="middle">4/8</text>
+<text x="30.00" y="479.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">预测只将第 34 步的函数差乘以校准组确定的系数。H 小于零，表示比预测“没有影响”误差更大。</text>
+<text x="30.00" y="504.00" font-size="15" font-weight="400" fill="#52667e" text-anchor="start">函数差是同一图像上的类别分数差，已逐图减去类别均值。比值是样本估计，不能解释为准确率。</text>
+</g></svg>

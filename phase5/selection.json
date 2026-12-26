@@ -1,10 +1,11 @@
 {
   "counts": {
-    "cpu": 16,
+    "cpu": 22,
     "cuda": 32,
-    "dense": 5,
-    "state": 9
+    "dense": 11,
+    "dense_cuda": 16,
+    "state": 13
   },
-  "primary": "cpu",
-  "provisional": true
+  "primary": "cuda",
+  "provisional": false
 }

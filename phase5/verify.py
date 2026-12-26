@@ -7,8 +7,8 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import (crosscheck, dense_check, figure, geometry, intervention, mechanical, predict,
-               recurrence, redraw, response, statistical)
+from . import (crosscheck, dense_check, figure, geometry, intervention, mechanical,
+               mode_test, precision, predict, q_projection, recurrence, redraw, response, statistical)
 
 HERE = Path(__file__).resolve().parent
 DIRECTORIES = ('results','replication','diagnostic')
@@ -35,6 +35,9 @@ def suite():
     recurrence.tests()
     mechanical.tests()
     geometry.tests()
+    mode_test.tests()
+    q_projection.tests()
+    precision.tests()
 
 
 def generate(root,dest,meta):
@@ -53,6 +56,7 @@ def generate(root,dest,meta):
         if counts[dev]==32:
             assert (root/f'kernel-{dev}.json').exists()
         results[dev]=crosscheck.panel(root/dev,out,incomplete_dev)
+        precision.analyze(root/dev,out,incomplete_dev)
         if not incomplete:
             figure.function_panel(results[dev],out)
             figure.loss_panel(results[dev],out)
@@ -62,6 +66,7 @@ def generate(root,dest,meta):
         crosscheck.hardware(results,other)
     if counts['state']:
         intervention.analyze(root/'state',other,counts['state']!=16)
+        q_projection.analyze(root/'state',other,counts['state']!=16)
     profile='dense_cuda' if counts['dense']<16 and counts.get('dense_cuda')==16 else 'dense'
     for src in ('dense','dense_cuda'):
         if not counts.get(src): continue
@@ -72,6 +77,7 @@ def generate(root,dest,meta):
         b=recurrence.analyze(root/src,folder,counts[src]!=16)
         mechanical.analyze(root/src,folder,counts[src]!=16)
         geometry.analyze(root/src,folder,a)
+        mode_test.analyze(root/src,folder,counts[src]!=16)
         direct={(q['arm'],q['seed'],q['part'],q['step']):q for q in a if q['split']=='test'}
         for r in b:
             if r['step']=='all':
