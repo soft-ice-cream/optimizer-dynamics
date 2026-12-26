@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="934" viewBox="0 0 1180 934" role="img" aria-labelledby="title desc">
+<title id="title">完整动力学相对各对照的逐起点交叉熵差</title>
+<desc id="desc">两个优化器，八个起点，每行一个对照。绿色正值表示完整法使真实后缀上未见样本的损失下降，橙色负值表示升高。</desc>
+<rect width="1180" height="934" fill="#ffffff"/>
+<g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<text x="32" y="43" fill="#142e41" font-size="29" font-weight="650" text-anchor="start" style="font-variant-numeric:tabular-nums">第 48 步  ·  完整动力学选向的交叉熵优势</text>
+<text x="32" y="76" fill="#41586a" font-size="17" font-weight="400" text-anchor="start" style="font-variant-numeric:tabular-nums">对照损失减完整法损失，单位 10⁻⁶ 每样本。每一列对应一个配对起点。</text>
+<rect x="786" y="55" width="18" height="18" rx="4" fill="#c5e8df"/>
+<text x="814" y="70" fill="#065744" font-size="15" font-weight="600" text-anchor="start" style="font-variant-numeric:tabular-nums">正值  完整法更好</text>
+<rect x="978" y="55" width="18" height="18" rx="4" fill="#fce0ce"/>
+<text x="1006" y="70" fill="#973511" font-size="15" font-weight="600" text-anchor="start" style="font-variant-numeric:tabular-nums">负值  对照更好</text>
+<text x="32" y="122" fill="#142e41" font-size="21" font-weight="650" text-anchor="start" style="font-variant-numeric:tabular-nums">预热 AdamW</text>
+<text x="231" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6701</text>
+<text x="327" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6702</text>
+<text x="423" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6703</text>
+<text x="519" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6704</text>
+<text x="615" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6705</text>
+<text x="711" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6706</text>
+<text x="807" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6707</text>
+<text x="903" y="122" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6708</text>
+<text x="1010" y="122" fill="#142e41" font-size="16" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">均值</text>
+<text x="1111" y="122" fill="#142e41" font-size="16" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">胜数</text>
+<text x="32" y="164" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">未改原步</text>
+<rect x="185" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+10.00</text>
+<rect x="281" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+40.9</text>
+<rect x="377" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+158.8</text>
+<rect x="473" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+58.7</text>
+<rect x="569" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+20.3</text>
+<rect x="665" y="138" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="165" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−3.17</text>
+<rect x="761" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+21.0</text>
+<rect x="857" y="138" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="165" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+50.3</text>
+<text x="1010" y="165" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+44.6</text>
+<text x="1111" y="165" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">7/8</text>
+<text x="32" y="210" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态 A</text>
+<rect x="185" y="184" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="211" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+5.17</text>
+<rect x="281" y="184" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="327" y="211" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−1.59</text>
+<rect x="377" y="184" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="211" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−11.7</text>
+<rect x="473" y="184" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="519" y="211" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−63.6</text>
+<rect x="569" y="184" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="211" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+1.18</text>
+<rect x="665" y="184" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="211" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−17.0</text>
+<rect x="761" y="184" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="211" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+46.7</text>
+<rect x="857" y="184" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="903" y="211" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−18.2</text>
+<text x="1010" y="211" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">−7.38</text>
+<text x="1111" y="211" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">3/8</text>
+<text x="32" y="256" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态同样本</text>
+<rect x="185" y="230" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="257" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.20</text>
+<rect x="281" y="230" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="257" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+8.06</text>
+<rect x="377" y="230" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="257" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−12.3</text>
+<rect x="473" y="230" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="257" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+75.2</text>
+<rect x="569" y="230" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="257" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.08</text>
+<rect x="665" y="230" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="257" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−14.7</text>
+<rect x="761" y="230" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="257" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+45.1</text>
+<rect x="857" y="230" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="903" y="257" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−22.1</text>
+<text x="1010" y="257" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+9.91</text>
+<text x="1111" y="257" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">4/8</text>
+<text x="32" y="302" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态等时</text>
+<rect x="185" y="276" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="303" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.61</text>
+<rect x="281" y="276" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="303" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+2.48</text>
+<rect x="377" y="276" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="303" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−12.3</text>
+<rect x="473" y="276" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="303" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+54.1</text>
+<rect x="569" y="276" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="303" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−3.19</text>
+<rect x="665" y="276" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="303" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−14.9</text>
+<rect x="761" y="276" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="303" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+41.0</text>
+<rect x="857" y="276" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="903" y="303" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−22.2</text>
+<text x="1010" y="303" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+5.69</text>
+<text x="1111" y="303" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">4/8</text>
+<text x="32" y="348" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">仅预演终点</text>
+<rect x="185" y="322" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="349" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+13.5</text>
+<rect x="281" y="322" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="327" y="349" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−1.63</text>
+<rect x="377" y="322" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="349" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+309.5</text>
+<rect x="473" y="322" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="519" y="349" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−80.3</text>
+<rect x="569" y="322" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="349" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+7.45</text>
+<rect x="665" y="322" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="711" y="349" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+3.81</text>
+<rect x="761" y="322" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="807" y="349" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−10.3</text>
+<rect x="857" y="322" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="903" y="349" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−15.5</text>
+<text x="1010" y="349" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+28.3</text>
+<text x="1111" y="349" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">4/8</text>
+<text x="32" y="394" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">等角随机</text>
+<rect x="185" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+13.0</text>
+<rect x="281" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+48.8</text>
+<rect x="377" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+83.4</text>
+<rect x="473" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+57.2</text>
+<rect x="569" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+6.45</text>
+<rect x="665" y="368" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="395" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−14.6</text>
+<rect x="761" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+13.5</text>
+<rect x="857" y="368" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="395" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+48.5</text>
+<text x="1010" y="395" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+32.0</text>
+<text x="1111" y="395" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">7/8</text>
+<text x="32" y="448" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">删分母反馈</text>
+<rect x="185" y="422" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="449" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+&lt;0.01</text>
+<rect x="281" y="422" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="449" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.18</text>
+<rect x="377" y="422" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="449" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+1.69</text>
+<rect x="473" y="422" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="519" y="449" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−73.0</text>
+<rect x="569" y="422" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="449" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+2.32</text>
+<rect x="665" y="422" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="449" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−3.22</text>
+<rect x="761" y="422" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="449" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.58</text>
+<rect x="857" y="422" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="903" y="449" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−1.93</text>
+<text x="1010" y="449" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">−9.18</text>
+<text x="1111" y="449" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">5/8</text>
+<text x="32" y="518" fill="#142e41" font-size="21" font-weight="650" text-anchor="start" style="font-variant-numeric:tabular-nums">RAdam</text>
+<text x="231" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6701</text>
+<text x="327" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6702</text>
+<text x="423" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6703</text>
+<text x="519" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6704</text>
+<text x="615" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6705</text>
+<text x="711" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6706</text>
+<text x="807" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6707</text>
+<text x="903" y="518" fill="#41586a" font-size="15" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">6708</text>
+<text x="1010" y="518" fill="#142e41" font-size="16" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">均值</text>
+<text x="1111" y="518" fill="#142e41" font-size="16" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">胜数</text>
+<text x="32" y="560" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">未改原步</text>
+<rect x="185" y="534" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="561" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−28.7</text>
+<rect x="281" y="534" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="561" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+56.8</text>
+<rect x="377" y="534" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="561" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+75.2</text>
+<rect x="473" y="534" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="561" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+26.5</text>
+<rect x="569" y="534" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="561" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−38.2</text>
+<rect x="665" y="534" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="561" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−53.9</text>
+<rect x="761" y="534" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="561" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+25.4</text>
+<rect x="857" y="534" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="561" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+50.3</text>
+<text x="1010" y="561" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+14.2</text>
+<text x="1111" y="561" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">5/8</text>
+<text x="32" y="606" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态 A</text>
+<rect x="185" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="231" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+6.26</text>
+<rect x="281" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+2.50</text>
+<rect x="377" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.49</text>
+<rect x="473" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.09</text>
+<rect x="569" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+1.58</text>
+<rect x="665" y="580" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="607" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−8.41</text>
+<rect x="761" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+47.4</text>
+<rect x="857" y="580" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="607" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+13.5</text>
+<text x="1010" y="607" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+7.94</text>
+<text x="1111" y="607" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">7/8</text>
+<text x="32" y="652" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态同样本</text>
+<rect x="185" y="626" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="653" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−40.7</text>
+<rect x="281" y="626" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="653" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+6.16</text>
+<rect x="377" y="626" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="653" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.38</text>
+<rect x="473" y="626" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="653" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+36.2</text>
+<rect x="569" y="626" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="653" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+1.33</text>
+<rect x="665" y="626" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="653" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−113.2</text>
+<rect x="761" y="626" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="653" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+11.6</text>
+<rect x="857" y="626" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="653" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+7.04</text>
+<text x="1010" y="653" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">−11.5</text>
+<text x="1111" y="653" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">5/8</text>
+<text x="32" y="698" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">静态等时</text>
+<rect x="185" y="672" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="699" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−42.2</text>
+<rect x="281" y="672" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="699" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+2.28</text>
+<rect x="377" y="672" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="699" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.39</text>
+<rect x="473" y="672" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="699" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+43.8</text>
+<rect x="569" y="672" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="699" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−1.52</text>
+<rect x="665" y="672" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="699" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−114.4</text>
+<rect x="761" y="672" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="699" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+8.19</text>
+<rect x="857" y="672" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="699" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+3.05</text>
+<text x="1010" y="699" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">−12.7</text>
+<text x="1111" y="699" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">4/8</text>
+<text x="32" y="744" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">仅预演终点</text>
+<rect x="185" y="718" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="745" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−35.2</text>
+<rect x="281" y="718" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="745" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+1.90</text>
+<rect x="377" y="718" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="745" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+144.3</text>
+<rect x="473" y="718" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="519" y="745" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−3.40</text>
+<rect x="569" y="718" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="745" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−84.7</text>
+<rect x="665" y="718" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="711" y="745" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+4.28</text>
+<rect x="761" y="718" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="745" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+6.53</text>
+<rect x="857" y="718" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="745" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+25.4</text>
+<text x="1010" y="745" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+7.38</text>
+<text x="1111" y="745" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">5/8</text>
+<text x="32" y="790" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">等角随机</text>
+<rect x="185" y="764" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="791" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−30.8</text>
+<rect x="281" y="764" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="327" y="791" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+66.3</text>
+<rect x="377" y="764" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="423" y="791" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+39.1</text>
+<rect x="473" y="764" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="519" y="791" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+30.7</text>
+<rect x="569" y="764" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="615" y="791" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−68.2</text>
+<rect x="665" y="764" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="791" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−49.0</text>
+<rect x="761" y="764" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="807" y="791" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+35.5</text>
+<rect x="857" y="764" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="791" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+58.6</text>
+<text x="1010" y="791" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">+10.3</text>
+<text x="1111" y="791" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">5/8</text>
+<text x="32" y="844" fill="#243f51" font-size="17" font-weight="500" text-anchor="start" style="font-variant-numeric:tabular-nums">删分母反馈</text>
+<rect x="185" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="231" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−15.5</text>
+<rect x="281" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="327" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.04</text>
+<rect x="377" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="423" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.06</text>
+<rect x="473" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="519" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−2.25</text>
+<rect x="569" y="818" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="615" y="845" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.87</text>
+<rect x="665" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="711" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.19</text>
+<rect x="761" y="818" width="92" height="42" rx="4" fill="#fbe6da"/>
+<text x="807" y="845" fill="#9a3916" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">−0.14</text>
+<rect x="857" y="818" width="92" height="42" rx="4" fill="#d9f0ea"/>
+<text x="903" y="845" fill="#075748" font-size="16" font-weight="550" text-anchor="middle" style="font-variant-numeric:tabular-nums">+0.03</text>
+<text x="1010" y="845" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">−2.16</text>
+<text x="1111" y="845" fill="#142e41" font-size="17" font-weight="600" text-anchor="middle" style="font-variant-numeric:tabular-nums">2/8</text>
+<text x="32" y="905" fill="#41586a" font-size="16" font-weight="400" text-anchor="start" style="font-variant-numeric:tabular-nums">筛查条件为均值为正且至少 7/8 严格胜出。末行单独检验二阶矩扰动反馈。色块只标记差值方向。</text>
+</g></svg>

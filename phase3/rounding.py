@@ -4,7 +4,7 @@ import math
 import numpy as np
 import torch
 import train
-from phase3.initial import ROOT, SEEDS, digest
+from phase3.initial import ROOT, SEEDS, digest, bins
 
 
 def two_roundings(seed):
@@ -24,6 +24,8 @@ def two_roundings(seed):
                 fan = math.prod(p.shape[1:])
             bound = float(np.float32(1/math.sqrt(fan)))
             sample = torch.rand(p.shape)
+            code = sample*(2.**24)
+            assert torch.equal(code,code.floor())
             x = (sample.double()*(2*bound)-bound).float()
             y = sample*(2*bound)-bound
         if name == 'patch.bias':
@@ -32,7 +34,8 @@ def two_roundings(seed):
             torch.randn(1,65,192)
         once.append(x.reshape(-1))
         twice.append(y.reshape(-1))
-    return torch.cat(once).numpy(), torch.cat(twice).numpy()
+    token = torch.cat([params[k].detach().flatten() for k in ('cls','pos')]).numpy()
+    return torch.cat(once).numpy(), torch.cat(twice).numpy(), token
 
 
 def check():
@@ -42,7 +45,15 @@ def check():
     torch.use_deterministic_algorithms(True)
     for i in SEEDS:
         a, b = ref[str(i)], cpu[str(i)]
-        x, y = two_roundings(i)
+        x, y, token = two_roundings(i)
+        for power in (16,18,20,22):
+            name = str(power)
+            offsets = a['offsets'][name]
+            assert len(offsets)==396 and min(offsets)>=0 and max(offsets)<32
+            mark = bins(token, power, offsets)[1]
+            assert mark == a['bins'][name] == b['bins'][name]
+            if digest(token)==a['tokens']:
+                assert bins(token, power, None)[0]==offsets
         assert digest(x) == b['rest'] and digest(y) == a['rest'], i
         assert len(x)==b['n_rest']==a['n_rest']==5350090
         assert a['n_token']==b['n_token']==12672
