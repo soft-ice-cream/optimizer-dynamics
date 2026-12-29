@@ -1,6 +1,6 @@
 # 神经网络训练的随机动力学：第六阶段可执行研究规格书（Agent 执行版）
 
-2026 年 12 月 28 日 · 工作根目录 `./`
+2026 年 12 月 28 日 · 工作根目录 `C:\Users\Laplace\Documents\ChatGPT\VIB_SURELET\vit_phase2_1226`
 
 > [!IMPORTANT]
 > **给执行 Agent 的最高优先级指令（必读）：**
