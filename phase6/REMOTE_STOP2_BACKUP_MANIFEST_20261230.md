@@ -4,7 +4,7 @@
 
 ## 目标实例
 
-- ECS 实例：`i-f8z2wua1kphb23uhahi9`
+- ECS 实例为河源 A10，实例号末四位 ahi9
 - 区域：华南 2（河源）
 - 远端工作目录：`/root/stop2_exec`
 - 备份用途：释放实例前保留停靠点 2 的可复查代码、环境和执行状态
@@ -31,16 +31,33 @@
 
 - OS 镜像：Alibaba Cloud Linux 4 64-bit with NVIDIA GPU Driver
 - NVIDIA Driver：580.126.09
-- CUDA：12.8
+- 系统 CUDA 工具包 12.8，PyTorch 编译 CUDA 12.4，cuDNN 返回值 91901
 - GPU：NVIDIA A10
 - PyTorch：2.5.1+cu124
 - torchvision：0.20.1+cu124
-- NumPy、Pillow、SymPy 已安装并可导入
+- Linux 6.6.102-5.3.1.alnx4.x86_64，Python 3.11.6，GPU 显存 24564 MiB
+- 核心依赖为 numpy 2.4.6、pillow 13.0.0、sympy 1.14.0
+- 其他已查版本包括 filelock 3.13.0、Jinja2 3.1.3、MarkupSafe 2.1.3、mpmath 1.3.0、packaging 23.0、pip 23.3.1、setuptools 68.0.0、typing_extensions 4.16.0
+
+## 恢复时的核验步骤
+
+本备份记录运行环境信息，未复制系统镜像。重新登录原镜像时，默认环境导入 torch 会报缺少 libcupti.so.12。原机有符号链接 `/root/cuda_compat/libcupti.so.12`，指向 `/usr/local/cuda-12.8/nsight-systems-2024.6.2/target-linux-x64/libcupti.so.12.8`。在具有相同库路径与兼容链接的原机上已验证下列只读检查。其他镜像应使用其自身匹配的运行库。
+
+```bash
+LD_LIBRARY_PATH=/root/cuda_compat:/usr/local/cuda-12.8/lib64:$LD_LIBRARY_PATH python3 -B -c 'import torch,torchvision; print(torch.__version__,torchvision.__version__,torch.version.cuda,torch.backends.cudnn.version(),torch.cuda.is_available())'
+# 2.5.1+cu124 0.20.1+cu124 12.4 91901 True
+```
+
+部署目录的 10 个有效文件已与本分支提交 `313cd70138d16fa1e01cdc2eaa0948e1bc6c4059` 的 Git 对象逐项核对。在仓库根目录按原始 LF 字节执行 `sha256sum -c phase6/ECS_STOP2_SOURCE.sha256`。请使用完整仓库，其中包含 `phase6/preserve.py` 和受保护文件。原机另一份不完整检出中 runner.py 为零字节，不能作为恢复来源。
+
+原始 CIFAR-10 数据包 `cifar-10-batches-py.zip` 的 SHA-256 为 `24602fb17ef92a1e6bbeeea07560fe859dee9ceee0641cf247dd73fd31a45693`。本地和实例副本一致。
 
 ## 检查点与执行状态
 
 - 远端 `/root/stop2_exec` 中没有 `.pt`、`.pth` 或 `.ckpt` 文件。
 - 停靠点 2 正式网格尚未在该实例上产生模型检查点。
+- 该部署下的 fit 目录仅有一个 0 字节的 JSON 占位文件，不可用于判定任务完成。恢复时以实际归档的非空记录为准，并对照最新主分支的云端增量。不要用备份分支覆盖主分支。
+- 历史检查点另见 `phase6/STOP2_ARCHIVE_MANIFEST.csv` 的 22 个 .pt 条目。8 个停靠点 1 快照保存在提交 `43e6e70eedc9ce9e546bfb8fe19ac21bc78c0acd`，可通过 `phase6/restore_states32.py` 按清单校验恢复。余下 14 份来自此前的本地校准，与该实例独立。
 - `phase6/preserve.py` 未部署到该远端目录，因此远端 `math_check.py` 不能视为已通过。
 - 这次备份不宣称停靠点 2 已完成，也不包含任何盲测种子 `7601–7608` 的结果。
 
